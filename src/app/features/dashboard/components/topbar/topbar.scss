@@ -1,0 +1,127 @@
+@use 'assets/styles/variables' as global;
+
+.topbar-inner-canvas {
+  height: 75px;
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #F1F5F9;
+  font-family: global.$font-family-body, system-ui, -apple-system, sans-serif !important;
+}
+
+.topbar-action-cluster {
+  height: 100%;
+}
+
+// 🎯 SEARCH COMPONENT: Clean, minimalist curved wrapper design
+.topbar-search-wrapper {
+  width: 320px;
+
+  @media (max-width: 575.98px) {
+    width: 180px; // Responsive scaling on smaller viewport limits
+  }
+
+  .search-magnifier-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    font-size: 0.92rem;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .topbar-search-input {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important; // Exact clean light border match
+    border-radius: 12px !important; // Soft round edges matrix
+    padding: 9px 16px 9px 42px !important; // Room for loupe icon
+    font-size: 0.88rem;
+    color: #1E293B;
+    transition: all 0.2s ease;
+    box-shadow: none !important;
+
+    &::placeholder {
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    &:focus {
+      border-color: #6366F1 !important; // Subtle focus accent shift
+      background-color: #FFFFFF !important;
+    }
+  }
+}
+
+// 🔔 BELL NOTIFICATION: Soft bell link with floating red counter layout
+.btn-notification-bell {
+  background: none !important;
+  border: none !important;
+  color: #1E293B !important; // Dark matching stroke line vector
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  .global-notification-badge {
+    background-color: #EF4444 !important; // Solid vibrant warning red color alert
+    color: #FFFFFF !important;
+    font-size: 0.65rem !important;
+    font-weight: 700;
+    width: 16px;
+    height: 16px;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFFFFF !important; // Pure white safe offset line ring
+    transform: translate(60%, -40%) !important;
+  }
+}
+
+// 👤 PROFILE DROPDOWN PILL: Vertical information stack with clean avatar grid
+.user-profile-menu-trigger {
+  user-select: none;
+
+  .user-avatar-circle {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: #F1F5F9;
+  }
+
+  .user-meta-stack {
+    line-height: 1.25;
+  }
+
+  .user-greeting-name {
+    font-size: 0.88rem;
+    color: #0F172A !important; // Deep navy bold slate tone
+    letter-spacing: -0.2px;
+  }
+
+  .dropdown-arrow-vector {
+    font-size: 0.65rem;
+    color: #94A3B8; // Subdued arrow placement token
+    transition: transform 0.2s ease;
+    margin-top: 1px;
+  }
+
+  .user-role-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #64748B !important; // Muted category track text
+  }
+
+  &:hover {
+    .dropdown-arrow-vector {
+      transform: translateY(1px);
+    }
+  }
+}

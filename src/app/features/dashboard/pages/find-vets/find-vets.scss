@@ -1,0 +1,287 @@
+@use 'assets/styles/variables' as global;
+
+.vets-directory-wrapper {
+  width: 100%;
+  padding: 8px 4px;
+}
+
+// 🎯 HEADER BLOCK GRAPHICS
+.vets-header-container {
+  .vets-main-title {
+    font-family: global.$font-family-headings, sans-serif !important;
+    font-size: 1.6rem;
+    letter-spacing: -0.4px;
+    color: #0F172A !important;
+  }
+  
+  .vets-subtitle-desc {
+    font-size: 0.88rem;
+    color: #64748B !important;
+    font-weight: 400;
+  }
+}
+
+// 🎯 HIGH PRECISION SEARCH & FILTER SECTION STRIP
+.vets-filter-control-panel-row {
+  width: 100%;
+  
+  .filter-flex-layout-matrix {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    width: 100%;
+    flex-wrap: wrap; // Graceful structural wrapping on smaller breakpoint frames
+  }
+
+  .filter-control-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    
+    &.group-stretch { flex: 1; min-width: 240px; }
+    &.select-box-width { width: 175px; min-width: 140px; }
+    &.action-btn-block { width: auto; }
+
+    @media (max-width: 768px) {
+      &.select-box-width, &.group-stretch { flex: 1; width: 100%; }
+      &.action-btn-block { width: 100%; }
+    }
+  }
+
+  // Mini structural header tags above standard selectors
+  .filter-mini-floating-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #94A3B8;
+    margin-bottom: 1px;
+    letter-spacing: -0.1px;
+  }
+
+  // Inside search lens placement structure
+  .search-input-icon-wrapper {
+    position: relative;
+    width: 100%;
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94A3B8;
+      font-size: 0.85rem;
+    }
+
+    .filter-field-input {
+      padding-left: 38px !important;
+    }
+  }
+
+  // Flat control design patterns
+  .filter-field-input, .filter-field-select {
+    height: 44px;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    font-size: 0.84rem;
+    color: #334155 !important;
+    font-weight: 500;
+    box-shadow: none !important;
+    transition: all 0.15s ease;
+
+    &:focus {
+      border-color: #6366F1 !important;
+      background-color: #FFFFFF !important;
+    }
+  }
+
+  // Multi-directional responsive wrapper anchor action buttons
+  .btn-solid-search-trigger {
+    height: 44px;
+    background-color: #6366F1 !important; // Matched Theme Primary Indigo
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0 24px !important;
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.18);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+
+    &:hover {
+      background-color: #4F46E5 !important;
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.28);
+    }
+  }
+}
+
+// 🎯 CRITICAL: PERFECT 4-COLUMN GRID CONFIGURATION
+.vets-profiles-grid-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); // Generates 4 strictly proportional vertical tracks
+  gap: 20px;
+  width: 100%;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(3, 1fr); // 3-columns fallback layout on low resolution viewports
+  }
+  @media (max-width: 880px) {
+    grid-template-columns: repeat(2, 1fr); // 2-columns tracking alignment matrix split
+  }
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr; // Single line row block cards order on mobile handsets
+  }
+}
+
+// 🎯 SPEC MATCH: Individual Vet Profile Card Item
+.vet-profile-item-card {
+  background: #FFFFFF !important;
+  border: 1px solid #EEF2F6;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(148, 163, 184, 0.01);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(148, 163, 184, 0.06);
+  }
+
+  // Media container highlights
+  .vet-card-media-header {
+    height: 195px;
+    width: 100%;
+    background-color: #F8FAFC;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .vet-profile-display-photo {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    z-index: 2;
+  }
+
+  // 🎯 SPEC MATCH: Floating Absolute Status Badge Actions Layer
+  .vet-floating-badge-action {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.76rem;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    
+    &.badge-type-bookmark {
+      background-color: #FFFFFF;
+      color: #94A3B8 !important;
+      border: 1px solid #EEF2F6;
+    }
+    
+    &.badge-type-favorite-heart {
+      background-color: #FFE4E6; // Pastel red background block
+      color: #EF4444 !important;
+    }
+
+    &.badge-type-context-dots-btn {
+      background-color: rgba(255, 255, 255, 0.9) !important;
+      border: 1px solid rgba(238, 242, 246, 0.8) !important;
+      color: #64748B !important;
+      cursor: pointer;
+    }
+  }
+
+  // Detail Content Block Wrapper
+  .vet-card-body-details-block {
+    padding: 18px 16px 20px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .vet-fullname {
+      font-size: 1.02rem;
+      color: #0F172A;
+      letter-spacing: -0.2px;
+    }
+
+    // Modern Primary Indigo Verification Badges
+    .verification-check-icon {
+      color: #6366F1 !important;
+      font-size: 0.88rem;
+    }
+
+    .vet-specialization-lbl {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #94A3B8 !important;
+    }
+  }
+
+  // Rating and Performance Scales UI
+  .vet-rating-stars-row {
+    .star-rating-icons {
+      display: flex;
+      gap: 2px;
+      
+      i { font-size: 0.72rem; }
+      .filled-star { color: #F59E0B !important; } // Rich gold amber tokens
+      .half-filled-star { color: #CBD5E1 !important; }
+    }
+
+    .rating-fraction-text {
+      font-size: 0.76rem;
+      color: #1E293B;
+      
+      .review-count {
+        font-weight: 400;
+        font-size: 0.74rem;
+      }
+    }
+  }
+
+  // Pin Markers metadata location row
+  .vet-location-meta-row {
+    .pin-marker-icon {
+      font-size: 0.78rem;
+      color: #EF4444 !important; // Precision point red tracking icons
+    }
+    
+    .location-string-text {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #64748B !important;
+    }
+  }
+
+  // 🎯 SPEC MATCH: Core Solid Action Link redirection
+  .btn-outline-view-profile-cta {
+    background-color: #6366F1 !important; // Mockup spec matched block color
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 10px 0 !important;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.1px;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.15);
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #4F46E5 !important;
+      box-shadow: 0 6px 14px rgba(99, 102, 241, 0.25);
+    }
+  }
+}

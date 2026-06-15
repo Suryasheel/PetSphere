@@ -1,0 +1,115 @@
+@use 'assets/styles/variables' as global;
+
+.cta-banner-section {
+  background-color: #FFFFFF;
+}
+
+// Ultra-Wide Compressed Container Setup
+.cta-inline-strip {
+  background: linear-gradient(90deg, #0b132b 0%, #0b132b 100%) !important; // Gradient axis shifting horizontal
+  border-radius: 20px !important; // Smooth unified curve border token
+  min-height: 140px; // Highly compressed height profile to match layout
+  padding: 10px 0;
+}
+
+// Left Aligned Dog Absolute Frame Overlap
+.cta-inline-dog-wrapper {
+  position: relative;
+  bottom: -22px; // Pushes dog out from the bottom grid boundary exactly like UI
+  margin-left: -10px;
+  flex-shrink: 0;
+}
+
+.cta-strip-dog {
+  max-height: 150px; // Scaled down height to balance horizontal thin canvas
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+// Typography Parameters
+.cta-strip-title {
+  font-family: global.$font-family-headings !important;
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem); // Sleek inline font sizing
+  font-weight: global.$font-weight-bold;
+  letter-spacing: global.$letter-spacing-tight;
+  line-height: 1.2;
+}
+
+.cta-strip-desc {
+  font-family: global.$font-family-body !important;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+// Right Stack Trigger Elements
+.btn-white-pill-action {
+  font-family: global.$font-family-body !important;
+  background-color: #FFFFFF !important;
+  color: #2563EB !important; // Clean indigo/blue core
+  border: none !important;
+  border-radius: 12px !important; // Curvature matching token
+  font-size: 0.92rem;
+  width: 100%;
+  min-width: 240px;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    background-color: #F8FAFC !important;
+  }
+}
+
+// Teal Verification System Labels
+.compliance-row {
+  font-family: global.$font-family-body !important;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.9) !important;
+  white-space: nowrap;
+}
+
+.teal-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  background-color: #0EA5E9; // Teal / Bright Cyan shade match
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  font-weight: bold;
+}
+
+// Right Corner Faint Linear Watermark Vector Asset
+.cta-watermark-pattern {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100px;
+  height: 100px;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+// Responsive Matrix Handler for Handheld Viewports
+@media (max-width: 767.98px) {
+  .cta-inline-strip {
+    min-height: auto;
+    padding: 30px 15px;
+  }
+  .cta-inline-dog-wrapper {
+    display: none; // Hides dog on mobile to keep thin layout text highly legible
+  }
+  .cta-text-group {
+    text-align: center;
+    width: 100%;
+  }
+  .cta-actions-vertical-stack {
+    width: 100%;
+  }
+}

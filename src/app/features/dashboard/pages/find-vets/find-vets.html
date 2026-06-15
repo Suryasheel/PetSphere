@@ -1,0 +1,95 @@
+<div class="vets-directory-wrapper animate-fade-in">
+
+  <div class="vets-header-container mb-4">
+    <h1 class="vets-main-title fw-bold text-dark mb-1">Find Trusted Veterinarians</h1>
+    <p class="vets-subtitle-desc text-muted mb-0">Search and connect with experienced vets near you.</p>
+  </div>
+
+  <div class="vets-filter-control-panel-row mb-4">
+    <div class="filter-flex-layout-matrix">
+      
+      <div class="filter-control-cell group-stretch">
+        <div class="search-input-icon-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" class="form-control filter-field-input" placeholder="Search vet or clinic...">
+        </div>
+      </div>
+
+      <div class="filter-control-cell select-box-width">
+        <label class="filter-mini-floating-label">Location</label>
+        <div class="custom-select-angle-wrapper">
+          <select class="form-select filter-field-select">
+            <option>Noida, India</option>
+            <option>Greater Noida</option>
+            <option>Delhi NCR</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-control-cell select-box-width">
+        <label class="filter-mini-floating-label">Specialization</label>
+        <div class="custom-select-angle-wrapper">
+          <select class="form-select filter-field-select">
+            <option>All Specializations</option>
+            <option>Veterinary Physician</option>
+            <option>Pet Specialist</option>
+            <option>Dermatologist</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-control-cell select-box-width">
+        <label class="filter-mini-floating-label">Sort by</label>
+        <div class="custom-select-angle-wrapper">
+          <select class="form-select filter-field-select">
+            <option>Top Rated</option>
+            <option>Nearest Distance</option>
+            <option>Experience</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-control-cell action-btn-block">
+        <button type="button" class="btn-solid-search-trigger d-flex align-items-center justify-content-center gap-2">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Search</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="vets-profiles-grid-matrix">
+    <ng-container *ngFor="let vet of vetsList">
+      <div class="vet-profile-item-card">
+        <div class="vet-card-media-header">
+          <div class="vet-floating-badge-action" [ngClass]="{'badge-type-bookmark': true}">
+            <i class="fa-regular fa-bookmark"></i>
+          </div>
+          <img [src]="vet.image" [alt]="vet.name" class="vet-profile-display-photo">
+        </div>
+        <div class="vet-card-body-details-block">
+          <div class="vet-identity-row d-flex align-items-center justify-content-center gap-1">
+            <h3 class="vet-fullname mb-0 fw-bold">{{ vet.name }}</h3>
+            <i class="fa-solid fa-circle-check verification-check-icon"></i>
+          </div>
+          <span class="vet-specialization-lbl text-muted d-block mt-1">{{ vet.specialties[0] }}</span>
+
+          <div class="vet-rating-stars-row d-flex align-items-center justify-content-center gap-1 my-2">
+            <div class="star-rating-icons">
+              <i *ngFor="let s of [1,2,3,4,5]" class="fa-solid fa-star" [class.filled-star]="s <= Math.round(vet.rating)"></i>
+            </div>
+            <span class="rating-fraction-text fw-semibold ms-1">{{ vet.rating }} <span class="review-count text-muted">({{ vet.reviewsCount }} reviews)</span></span>
+          </div>
+
+          <div class="vet-location-meta-row d-flex align-items-center justify-content-center text-muted gap-1 mb-3">
+            <i class="fa-solid fa-location-dot pin-marker-icon"></i>
+            <span class="location-string-text">{{ vet.location }}</span>
+          </div>
+
+          <a [routerLink]="['/dashboard/vets', vet.id]" class="btn-outline-view-profile-cta w-100 d-inline-block text-center py-2 text-decoration-none">View Profile</a>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

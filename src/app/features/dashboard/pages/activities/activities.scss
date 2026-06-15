@@ -1,0 +1,226 @@
+@use 'assets/styles/variables' as global;
+
+.health-timeline-container-wrapper {
+  width: 100%;
+  padding: 8px 4px;
+}
+
+// 🎯 TOP GLOBAL MODULE MAIN HEADER
+.timeline-header-block {
+  .main-page-title {
+    font-family: global.$font-family-headings, sans-serif !important;
+    font-size: 1.6rem;
+    color: #0F172A !important;
+    letter-spacing: -0.4px;
+  }
+  
+  .main-page-subtitle {
+    font-size: 0.88rem;
+    color: #64748B !important;
+  }
+
+  .btn-action-filter-toggle {
+    height: 40px;
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    padding: 0 18px !important;
+    font-size: 0.85rem;
+    color: #334155 !important;
+    font-weight: 600;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: #F8FAFC !important;
+      border-color: #CBD5E1 !important;
+    }
+  }
+}
+
+// 🎯 GRID SYSTEM MATRIX: SPLIT TIMELINE ARCHITECTURE
+.timeline-split-workspace-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr; // Left static sidebar filter track + expanded right axis
+  gap: 32px;
+  width: 100%;
+  align-items: flex-start;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: 1fr; // Stack panels vertically on lower screen media
+    gap: 24px;
+  }
+}
+
+// 🎯 LEFT SIDEBAR LAYER CONFIGURATION
+.left-pet-filters-sidebar-cell {
+  position: sticky;
+  top: 24px;
+
+  .custom-pet-select-dropdown {
+    height: 42px;
+    border-radius: 12px !important;
+    border-color: #E2E8F0 !important;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: #334155;
+    box-shadow: none !important;
+  }
+
+  .pet-switch-card-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+
+    .pet-thumb-avatar {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+    }
+
+    .pet-identity-meta {
+      .pet-name { font-size: 0.9rem; }
+      .pet-sub-breed { font-size: 0.74rem; font-weight: 500; }
+    }
+
+    // Spec Matching: Active focus states indicators
+    &.active {
+      background-color: #EEF2FF !important; // Delicate active pastel indigo fill
+      
+      .pet-name {
+        color: #6366F1 !important; // Active accent identifier text color
+        font-weight: 700 !important;
+      }
+    }
+
+    &:hover:not(.active) {
+      background-color: #F8FAFC;
+    }
+  }
+}
+
+// 🎯 RIGHT SIDEBAR ENGINE: MAIN CORE CENTRAL TIMELINE TRACK
+.right-timeline-axis-content-cell {
+  position: relative;
+  padding-left: 8px;
+
+  .timeline-continuous-vertical-axis-line {
+    position: relative;
+    
+    // The continuous background structural wire connector line
+    &::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background-color: #E2E8F0;
+      z-index: 1;
+    }
+  }
+}
+
+// 🎯 INDIVIDUAL ALIGNED LOG ITEM STRUCTURE
+.timeline-event-card-node-row {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+  width: 100%;
+  z-index: 2;
+
+  &:last-child { margin-bottom: 0; }
+
+  // Circular bullet nodes styling definitions
+  .timeline-bullet-node-indicator {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    background-color: #FFFFFF;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px #FFFFFF, 0 2px 8px rgba(148, 163, 184, 0.12);
+    z-index: 3;
+
+    // Spec matched multi-variant coloring modules
+    &.status-theme-indigo { color: #6366F1; background-color: #EEF2FF; }
+    &.status-theme-emerald { color: #10B981; background-color: #D1FAE5; }
+    &.status-theme-amber { color: #F59E0B; background-color: #FEF3C7; }
+    &.status-theme-blue { color: #3B82F6; background-color: #DBEAFE; }
+    &.status-theme-orange { color: #F97316; background-color: #FFEDD5; }
+  }
+
+  // The actual flat message log container component
+  .timeline-content-bubble-card {
+    flex: 1;
+    background-color: #FFFFFF !important;
+    border: 1px solid #EEF2F6;
+    border-radius: 18px;
+    box-shadow: 0 2px 10px rgba(148, 163, 184, 0.02);
+    transition: box-shadow 0.2s ease;
+
+    &:hover {
+      box-shadow: 0 6px 18px rgba(148, 163, 184, 0.05);
+    }
+
+    .event-title {
+      font-size: 0.96rem;
+      color: #0F172A;
+      letter-spacing: -0.1px;
+    }
+
+    .event-description {
+      font-size: 0.82rem;
+      color: #64748B !important;
+      
+      &.italic-text {
+        font-style: italic;
+        color: #475569 !important;
+      }
+    }
+
+    .event-author {
+      font-size: 0.74rem;
+    }
+
+    .event-timestamp {
+      font-size: 0.8rem;
+      color: #64748B !important;
+    }
+
+    // Direct status indicators badges
+    .status-pill-completed {
+      background-color: #DCFCE7 !important;
+      color: #15803D !important;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .status-pill-blank-spacer {
+      height: 22px;
+    }
+
+    // Redirection operational links
+    .link-action-view-details {
+      font-size: 0.78rem;
+      color: #6366F1 !important;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: #4F46E5 !important;
+        text-decoration: underline !important;
+      }
+    }
+  }
+}

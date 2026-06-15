@@ -1,0 +1,316 @@
+// ─────────────────────────────────────────────
+// VARIABLES & PALETTE
+// ─────────────────────────────────────────────
+$indigo-main:    #6366F1;
+$indigo-hover:   #4F46E5;
+$indigo-light:   #EEF2FF;
+$indigo-border:  #C7D2FE;
+$bg-white:       #FFFFFF;
+$text-dark-navy: #0F172A;
+$border-color:   #EEF2F6;
+$muted:          #475569;
+$muted-light:    #94A3B8;
+
+
+// ─────────────────────────────────────────────
+// BACK LINK
+// ─────────────────────────────────────────────
+.btn-back-link {
+  color: $indigo-main;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.15s ease;
+  &:hover { color: $indigo-hover; }
+}
+
+
+// ─────────────────────────────────────────────
+// HERO BILLBOARD
+// ─────────────────────────────────────────────
+.billboard-profile-card {
+  background-color: $bg-white;
+  border-radius: 20px;
+  border-color: $border-color !important;
+  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.04);
+
+  .billboard-image-frame {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    @media (min-width: 768px) { height: 100%; min-height: 190px; }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+  }
+
+  .profile-main-title {
+    color: $text-dark-navy;
+    font-size: 1.5rem;
+    letter-spacing: -0.4px;
+  }
+
+  .badge-verified-pill {
+    background-color: #DCFCE7;
+    color: #16A34A;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .text-brand-primary { color: $indigo-main; }
+}
+
+// Meta chips inside hero
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  i { font-size: 0.85rem; }
+}
+
+.available-chip {
+  background: #F0FDF4;
+  color: #15803D;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 50px;
+  border: 1px solid #BBF7D0;
+  font-size: 0.78rem;
+
+  i { color: #22C55E; }
+}
+
+.icon-indigo { color: $indigo-main; }
+.icon-red    { color: #EF4444; }
+.icon-amber  { color: #F59E0B; }
+
+
+// ─────────────────────────────────────────────
+// STAT STRIP
+// ─────────────────────────────────────────────
+.stat-card {
+  background-color: $bg-white;
+  border-radius: 14px;
+  border-color: $border-color !important;
+  padding: 1rem;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+
+  .stat-num {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: $text-dark-navy;
+    letter-spacing: -0.5px;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: $muted-light;
+    margin-top: 2px;
+  }
+}
+
+
+// ─────────────────────────────────────────────
+// DETAILS & BOOKING CARDS
+// ─────────────────────────────────────────────
+.details-content-card,
+.sticky-booking-card {
+  background-color: $bg-white;
+  border-radius: 16px;
+  border-color: $border-color !important;
+  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.03);
+}
+
+.section-title-tag {
+  color: $text-dark-navy;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $muted;
+}
+
+.description-text {
+  font-size: 0.95rem;
+  color: $muted !important;
+}
+
+
+// ─────────────────────────────────────────────
+// SPECIALTY PILLS
+// ─────────────────────────────────────────────
+.specialty-pill {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: $indigo-light;
+  color: $indigo-hover;
+  padding: 5px 13px;
+  border-radius: 50px;
+  border: 1px solid $indigo-border;
+}
+
+
+// ─────────────────────────────────────────────
+// EDUCATION TIMELINE
+// ─────────────────────────────────────────────
+.education-timeline-stack {
+  .edu-icon-circle {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 10px;
+    background-color: $indigo-light;
+    color: $indigo-main;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .small-heading { color: #334155; font-size: 0.88rem; }
+}
+
+
+// ─────────────────────────────────────────────
+// BOOKING CARD
+// ─────────────────────────────────────────────
+.consult-fee {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $text-dark-navy;
+  letter-spacing: -0.5px;
+}
+
+.booking-divider {
+  border: none;
+  border-top: 1px solid $border-color;
+  margin: 0;
+}
+
+// Slots grid (2-column)
+.slots-pill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-slot-pill-trigger {
+  border: 1px solid #E2E8F0;
+  background-color: $bg-white;
+  color: $muted;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 9px 8px;
+  border-radius: 10px;
+  transition: all 0.15s ease;
+  text-align: center;
+  width: 100%;
+
+  &:hover {
+    border-color: $indigo-main;
+    background-color: $indigo-light;
+    color: $indigo-main;
+  }
+
+  &.slot-active {
+    border-color: $indigo-main;
+    background-color: $indigo-light;
+    color: $indigo-main;
+  }
+}
+
+
+// ─────────────────────────────────────────────
+// INFO BANNER
+// ─────────────────────────────────────────────
+.alert-info-box {
+  background-color: #F8FAFC;
+  border: 1px solid #F1F5F9;
+
+  .text-indigo { color: $indigo-main; }
+  .mt-0-5 { margin-top: 2px; }
+}
+
+
+// ─────────────────────────────────────────────
+// BUTTONS
+// ─────────────────────────────────────────────
+.btn-primary-indigo-solid {
+  background-color: $indigo-main;
+  border: none;
+  color: $bg-white;
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+
+  &:hover, &:focus { background-color: $indigo-hover; color: $bg-white; }
+}
+
+.btn-outline-custom {
+  border: 1px solid #E2E8F0;
+  background-color: $bg-white;
+  color: $muted;
+  border-radius: 12px;
+  transition: all 0.15s ease;
+
+  &:hover { background-color: #F8FAFC; color: $text-dark-navy; border-color: #CBD5E1; }
+}
+
+.py-2-5 { padding-top: 11px; padding-bottom: 11px; }
+
+
+// ─────────────────────────────────────────────
+// EMPTY STATE
+// ─────────────────────────────────────────────
+.settings-white-workspace-card {
+  background-color: $bg-white;
+  border-radius: 16px;
+  border-color: $border-color !important;
+}
+
+.empty-icon-frame {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #FFF1F2;
+  color: #F43F5E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+
+// ─────────────────────────────────────────────
+// UTILITIES
+// ─────────────────────────────────────────────
+.x-small  { font-size: 0.78rem; }
+.lh-lg    { line-height: 1.75; }
+
+
+// ─────────────────────────────────────────────
+// ANIMATION
+// ─────────────────────────────────────────────
+.animate-fade-in {
+  animation: fadeInStep 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInStep {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

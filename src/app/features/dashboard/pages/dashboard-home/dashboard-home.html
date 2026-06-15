@@ -1,0 +1,284 @@
+<div class="dashboard-home-grid d-flex flex-column gap-4 animate-fade-in">
+  
+  <div class="row g-4 match-height-row">
+    
+    <div class="col-12 col-xl-8">
+  <div class="welcome-hero-banner position-relative overflow-hidden">
+    
+    <div class="banner-left-workspace position-relative z-2">
+      
+      <div class="welcome-text-meta">
+        <h1 class="hero-title fw-bold text-dark mb-1">Welcome back, Rohan! 👋</h1>
+        <p class="hero-subtitle text-muted mb-0">Here's what's happening with your pets today.</p>
+      </div>
+
+      <div class="metrics-inner-flex-layout">
+        
+        <div class="metric-ui-card">
+          <div class="metric-card-inner">
+            <div class="metric-icon-sphere icon-purple">
+              <i class="fa-solid fa-cat"></i>
+            </div>
+            <div class="metric-info-data">
+              <span class="metric-title-label">My Pets</span>
+              <span class="metric-counter-number">3</span>
+            </div>
+            <a routerLink="/dashboard/pets" class="metric-redirect-anchor">View all pets</a>
+          </div>
+        </div>
+
+        <div class="metric-ui-card">
+          <div class="metric-card-inner">
+            <div class="metric-icon-sphere icon-green">
+              <i class="fa-solid fa-calendar-alt"></i>
+            </div>
+            <div class="metric-info-data">
+              <span class="metric-title-label">Appointments</span>
+              <span class="metric-counter-number">5</span>
+            </div>
+            <a routerLink="/dashboard/appointments" class="metric-redirect-anchor">View all</a>
+          </div>
+        </div>
+
+        <div class="metric-ui-card">
+          <div class="metric-card-inner">
+            <div class="metric-icon-sphere icon-pink">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="metric-info-data">
+              <span class="metric-title-label">Health Score</span>
+              <span class="metric-counter-number">92%</span>
+            </div>
+            <span class="metric-badge-status-text text-success">Excellent</span>
+          </div>
+        </div>
+
+        <div class="metric-ui-card">
+          <div class="metric-card-inner">
+            <div class="metric-icon-sphere icon-blue">
+              <i class="fa-solid fa-shield-dog"></i>
+            </div>
+            <div class="metric-info-data">
+              <span class="metric-title-label">Vaccinations</span>
+              <span class="metric-counter-number">14</span>
+            </div>
+            <span class="metric-badge-status-text text-muted">Up to date</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="banner-hero-image-wrapper d-none d-lg-block">
+      <div class="vector-paw-background-svg"></div>
+      <img src="assets/images/auth-hero-pets.png" alt="PetSphere Hero Pets Component" class="hero-merged-pets-img">
+    </div>
+
+  </div>
+</div>
+
+    <div class="col-12 col-xl-4">
+      <div class="dashboard-section-card p-4 h-100 d-flex flex-column">
+        <div class="section-card-header d-flex align-items-center justify-content-between mb-4">
+          <h5 class="section-card-title fw-bold text-dark mb-0">Upcoming Appointments</h5>
+          <a routerLink="/dashboard/appointments" class="section-view-all text-decoration-none">View all</a>
+        </div>
+
+        <div class="appointments-vertical-stack d-flex flex-column gap-3 flex-grow-1 justify-content-center">
+          
+          <div class="appointment-item-row p-3 d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=120&q=80" alt="Dr. Priya" class="doctor-avatar rounded-circle">
+              <div class="doctor-meta">
+                <h6 class="doctor-name fw-bold mb-0">Dr. Priya Sharma</h6>
+                <p class="appointment-type text-muted mb-1">General Checkup</p>
+                <div class="appointment-timestamp d-flex align-items-center gap-2 text-muted">
+                  <span>📅 12 Jun 2026</span>
+                  <span>🕒 04:00 PM</span>
+                </div>
+              </div>
+            </div>
+            <span class="badge status-pill-confirmed">Confirmed</span>
+          </div>
+
+          <div class="appointment-item-row p-3 d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=120&q=80" alt="Dr. Arjun" class="doctor-avatar rounded-circle">
+              <div class="doctor-meta">
+                <h6 class="doctor-name fw-bold mb-0">Dr. Arjun Nair</h6>
+                <p class="appointment-type text-muted mb-1">Vaccination</p>
+                <div class="appointment-timestamp d-flex align-items-center gap-2 text-muted">
+                  <span>📅 18 Jun 2026</span>
+                  <span>🕒 11:30 AM</span>
+                </div>
+              </div>
+            </div>
+            <span class="badge status-pill-pending">Pending</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row g-4">
+    
+    <div class="col-12 col-md-6 col-xl-4">
+      <div class="dashboard-section-card p-4">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h2 class="section-card-title fw-bold text-dark mb-0">Pet Summary</h2>
+    <a routerLink="/dashboard/pets" class="section-view-all text-decoration-none">View all pets</a>
+  </div>
+
+  <div class="pets-summary-grid-layout">
+
+    <div class="pet-summary-item-card">
+      <div class="pet-card-header-accent bg-accent-indigo"></div>
+      <div class="pet-card-body-content">
+        <div class="avatar-overlapping-wrapper">
+          <img src="assets/images/service-dog.png" alt="Bruno" class="pet-avatar-circle-img">
+        </div>
+        <div class="pet-core-meta text-center">
+          <h4 class="pet-name-label fw-bold mb-0">Bruno</h4>
+          <span class="pet-breed-subtext text-muted">Golden Retriever</span>
+        </div>
+        <div class="pet-health-status-footer footer-border-green">
+          <span class="status-num-val fw-bold">92%</span>
+          <span class="status-lbl-tag text-success fw-semibold">Excellent</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pet-summary-item-card">
+      <div class="pet-card-header-accent bg-accent-purple"></div>
+      <div class="pet-card-body-content">
+        <div class="avatar-overlapping-wrapper">
+          <img src="assets/images/service-cat.png" alt="Luna" class="pet-avatar-circle-img">
+        </div>
+        <div class="pet-core-meta text-center">
+          <h4 class="pet-name-label fw-bold mb-0">Luna</h4>
+          <span class="pet-breed-subtext text-muted">Persian Cat</span>
+        </div>
+        <div class="pet-health-status-footer footer-border-cyan">
+          <span class="status-num-val fw-bold">88%</span>
+          <span class="status-lbl-tag text-info fw-semibold">Good</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pet-summary-item-card">
+      <div class="pet-card-header-accent bg-accent-blue"></div>
+      <div class="pet-card-body-content">
+        <div class="avatar-overlapping-wrapper">
+          <img src="assets/images/service-dog.png" alt="Max" class="pet-avatar-circle-img">
+        </div>
+        <div class="pet-core-meta text-center">
+          <h4 class="pet-name-label fw-bold mb-0">Max</h4>
+          <span class="pet-breed-subtext text-muted">Beagle</span>
+        </div>
+        <div class="pet-health-status-footer footer-border-orange">
+          <span class="status-num-val fw-bold">78%</span>
+          <span class="status-lbl-tag text-warning fw-semibold">Good</span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-add-new-pet-box-dash">
+      <div class="add-slot-inner-content">
+        <div class="plus-icon-sphere">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+        <span class="add-call-label">Add New Pet</span>
+      </div>
+    </button>
+
+  </div>
+</div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-4">
+      <div class="dashboard-section-card p-4 h-100">
+        <div class="section-card-header d-flex align-items-center justify-content-between mb-4">
+          <h5 class="section-card-title fw-bold text-dark mb-0">Recent Activities</h5>
+          <a routerLink="/dashboard/activities" class="section-view-all text-decoration-none">View all</a>
+        </div>
+
+        <div class="activities-timeline-stack d-flex flex-column gap-3">
+          
+          <div class="timeline-log-row d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div class="timeline-icon-box icon-circle-green">📋</div>
+              <span class="timeline-msg-text text-dark">Vaccination record added for Bruno</span>
+            </div>
+            <span class="timeline-time-meta text-muted text-nowrap">2 hours ago</span>
+          </div>
+
+          <div class="timeline-log-row d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div class="timeline-icon-box icon-circle-green">🤝</div>
+              <span class="timeline-msg-text text-dark">Appointment booked with Dr. Priya Sharma</span>
+            </div>
+            <span class="timeline-time-meta text-muted text-nowrap">1 day ago</span>
+          </div>
+
+          <div class="timeline-log-row d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div class="timeline-icon-box icon-circle-blue">📂</div>
+              <span class="timeline-msg-text text-dark">Health report uploaded for Luna</span>
+            </div>
+            <span class="timeline-time-meta text-muted text-nowrap">2 days ago</span>
+          </div>
+
+          <div class="timeline-log-row d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div class="timeline-icon-box icon-circle-orange">⚖️</div>
+              <span class="timeline-msg-text text-dark">Max weight updated (14.2 kg)</span>
+            </div>
+            <span class="timeline-time-meta text-muted text-nowrap">3 days ago</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-4">
+      <div class="dashboard-section-card p-4 h-100">
+        <div class="section-card-header d-flex align-items-center justify-content-between mb-4">
+          <h5 class="section-card-title fw-bold text-dark mb-0">Notifications</h5>
+          <a routerLink="/dashboard/notifications" class="section-view-all text-decoration-none">View all</a>
+        </div>
+
+        <div class="notifications-channel-stack d-flex flex-column gap-3">
+          
+          <div class="notify-channel-item d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div class="notify-indicator-circle alert-bg-red">📍</div>
+              <span class="notify-core-text text-dark">Vaccination due for Bruno</span>
+            </div>
+            <span class="notify-urgency-badge text-danger fw-semibold">Tomorrow</span>
+          </div>
+
+          <div class="notify-channel-item d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div class="notify-indicator-circle alert-bg-blue">🗓️</div>
+              <span class="notify-core-text text-dark">Appointment reminder for Bruno</span>
+            </div>
+            <span class="notify-date-meta text-muted">12 Jun 2026</span>
+          </div>
+
+          <div class="notify-channel-item d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div class="notify-indicator-circle alert-bg-purple">📝</div>
+              <span class="notify-core-text text-dark">Health report available for Luna</span>
+            </div>
+            <span class="notify-date-meta text-muted">9 Jun 2026</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

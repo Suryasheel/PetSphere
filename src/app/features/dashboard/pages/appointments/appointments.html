@@ -1,0 +1,87 @@
+<div class="appointments-wrapper-container animate-fade-in">
+  
+  <div class="page-header-row d-flex align-items-center justify-content-between mb-4">
+    <div class="header-titles">
+      <h1 class="page-title fw-bold text-dark mb-1">Appointments</h1>
+      <p class="page-subtitle text-muted mb-0">View and manage all your pet appointments</p>
+    </div>
+    <button class="btn btn-primary-solid-book d-flex align-items-center gap-2">
+      <i class="fa-solid fa-plus"></i>
+      <span>Book New Appointment</span>
+    </button>
+  </div>
+
+  <div class="appointments-tabs-nav d-flex align-items-center gap-4 mb-4">
+    <button class="tab-link active">Upcoming</button>
+    <button class="tab-link">Completed</button>
+    <button class="tab-link">Cancelled</button>
+  </div>
+
+  <div class="appointments-stack-list d-flex flex-column gap-3 mb-4">
+    
+    <!-- 🔄 Dynamic Appointment List -->
+    <div class="appointment-card-row p-3" *ngFor="let app of appointments$ | async">
+      <div class="row align-items-center">
+        <div class="col-md-1 text-center border-end py-2">
+          <div class="date-month text-uppercase fw-bold text-muted small">{{ app.dateMonth }}</div>
+          <div class="date-day fw-bold text-dark fs-3 lh-1">{{ app.dateDay }}</div>
+          <div class="date-year text-muted small">{{ app.dateYear }}</div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="d-flex align-items-center gap-3">
+            <img [src]="app.petThumb" [alt]="app.petName" class="pet-thumb rounded-circle">
+            <div class="pet-meta">
+              <h6 class="pet-name fw-bold mb-0">{{ app.petName }}</h6>
+              <span class="pet-breed text-muted small">{{ app.petBreed }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="d-flex align-items-center gap-3">
+            <img [src]="app.doctorThumb" [alt]="app.doctorName" class="doctor-thumb rounded-circle">
+            <div class="doctor-meta">
+              <h6 class="doctor-name fw-bold mb-0">{{ app.doctorName }}</h6>
+              <span class="appointment-type text-muted small">{{ app.appointmentType }}</span>
+              <div class="clinic-location text-muted x-small">
+                <i class="fa-solid fa-location-dot me-1"></i> {{ app.clinicLocation }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 text-center">
+          <div class="time-stamp fw-bold text-dark mb-1">{{ app.time }}</div>
+          <div class="date-stamp text-muted small mb-2">{{ app.dateDay }} {{ app.dateMonth }} {{ app.dateYear }}</div>
+          <span class="badge" [ngClass]="{
+            'status-pill-confirmed': app.status === 'Confirmed',
+            'status-pill-pending': app.status === 'Pending',
+            'status-pill-cancelled': app.status === 'Cancelled'
+          }">{{ app.status }}</span>
+        </div>
+        <div class="col-md-1 text-end">
+          <button class="btn btn-icon-dots text-muted">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-cta-banner p-4 d-flex align-items-center justify-content-between overflow-hidden position-relative">
+    <div class="cta-content d-flex align-items-center gap-3 z-2">
+      <div class="cta-icon-box">
+        <i class="fa-regular fa-calendar-check"></i>
+      </div>
+      <div class="cta-text">
+        <h6 class="fw-bold text-dark mb-1">Want to book an appointment?</h6>
+        <p class="text-muted small mb-0">Find trusted vets near you and book an appointment in just a few clicks.</p>
+      </div>
+    </div>
+    <button class="btn btn-primary-solid-book z-2 px-4" routerLink="/dashboard/find-vets">Find Vets</button>
+    <div class="cta-bg-paw-pattern"></div>
+  </div>
+
+</div>

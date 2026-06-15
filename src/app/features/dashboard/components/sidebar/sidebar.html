@@ -1,0 +1,92 @@
+<div class="sidebar-container d-flex flex-column h-100 justify-content-between">
+  
+  <div class="sidebar-top-content p-4">
+        <div class="navbar-logo-circle d-flex align-items-start justify-content-start mb-4 ">
+        <img src="assets/images/logo.png" alt="PetSphere Logo" height="35" class="d-inline-block align-top">
+    </div>
+
+    <nav class="sidebar-navigation-links d-flex flex-column gap-1">
+      
+      <a routerLink="/dashboard/home" routerLinkActive="active-tab" class="menu-link-row d-flex align-items-center justify-content-between text-decoration-none">
+        <div class="d-flex align-items-center gap-3 link-inner-content">
+          <span class="custom-ui-icon icon-dashboard">📊</span>
+          <span class="link-label-text">Dashboard</span>
+        </div>
+        <div class="active-left-indicator"></div>
+      </a>
+
+      <a routerLink="/dashboard/pets" routerLinkActive="active-tab" class="menu-link-row d-flex align-items-center justify-content-between text-decoration-none">
+        <div class="d-flex align-items-center gap-3 link-inner-content">
+          <span class="custom-ui-icon icon-pets">🐾</span>
+          <span class="link-label-text">My Pets</span>
+        </div>
+        <div class="active-left-indicator"></div>
+      </a>
+
+      <a routerLink="/dashboard/vets" routerLinkActive="active-tab" class="menu-link-row d-flex align-items-center justify-content-between text-decoration-none">
+        <div class="d-flex align-items-center gap-3 link-inner-content">
+          <span class="custom-ui-icon icon-vets">🩺</span>
+          <span class="link-label-text">Find Vets</span>
+        </div>
+        <div class="active-left-indicator"></div>
+      </a>
+
+      <a routerLink="/dashboard/appointments" routerLinkActive="active-tab" class="menu-link-row d-flex align-items-center justify-content-between text-decoration-none">
+        <div class="d-flex align-items-center gap-3 link-inner-content">
+          <span class="custom-ui-icon icon-appointments">📅</span>
+          <span class="link-label-text">Appointments</span>
+        </div>
+        <div class="active-left-indicator"></div>
+      </a>
+
+      <a routerLink="/dashboard/activities" routerLinkActive="active-tab" class="menu-link-row d-flex align-items-center justify-content-between text-decoration-none">
+        <div class="d-flex align-items-center gap-3 link-inner-content">
+          <span class="custom-ui-icon icon-timeline">📈</span>
+          <span class="link-label-text">Health Timeline</span>
+        </div>
+        <div class="active-left-indicator"></div>
+      </a>
+
+      <a routerLink="/dashboard/notifications" routerLinkActive="active-tab" class="menu-link-row d-flex align-items-center justify-content-between text-decoration-none">
+        <div class="d-flex align-items-center gap-3 link-inner-content">
+          <span class="custom-ui-icon icon-notifications">🔔</span>
+          <span class="link-label-text">Notifications</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge badge-purple-counter">3</span>
+          <div class="active-left-indicator"></div>
+        </div>
+      </a>
+
+      <a routerLink="/dashboard/settings" routerLinkActive="active-tab" class="menu-link-row d-flex align-items-center justify-content-between text-decoration-none">
+        <div class="d-flex align-items-center gap-3 link-inner-content">
+          <span class="custom-ui-icon icon-settings">⚙️</span>
+          <span class="link-label-text">Settings</span>
+        </div>
+        <div class="active-left-indicator"></div>
+      </a>
+
+      <a routerLink="/auth/login" class="menu-link-row logout-row d-flex align-items-center justify-content-between text-decoration-none mt-3">
+        <div class="d-flex align-items-center gap-3 link-inner-content">
+          <span class="custom-ui-icon icon-logout">↩️</span>
+          <span class="link-label-text">Logout</span>
+        </div>
+      </a>
+
+    </nav>
+  </div>
+
+  <div class="sidebar-bottom-promo px-4 pb-4">
+    <div class="promo-box-card position-relative p-3 overflow-hidden">
+      <div class="promo-text-layer position-relative z-2">
+        <h6 class="promo-card-title fw-bold mb-1">Book a vet<br>appointment</h6>
+        <p class="promo-card-subtitle mb-3 text-muted">Trusted care for your<br>furry friends.</p>
+        <button class="btn btn-promo-purple fw-semibold">Book Now</button>
+      </div>
+      <div class="promo-dog-frame">
+        <img src="assets/images/auth-hero-pets.png" alt="Beagle Profile Thumb" class="promo-dog-img-cropped">
+      </div>
+    </div>
+  </div>
+
+</div>

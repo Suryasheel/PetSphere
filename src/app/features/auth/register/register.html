@@ -1,0 +1,81 @@
+<div class="register-inner-container w-100 mx-auto">
+  
+      <div class="navbar-logo-circle d-flex align-items-start justify-content-start mb-4 ">
+        <img src="assets/images/logo.png" alt="PetSphere Logo" height="35" class="d-inline-block align-top">
+    </div>
+
+  <div class="register-intro-header mb-4">
+    <h1 class="welcome-main-title fw-bold text-dark mb-1">Create Your Account</h1>
+    <p class="welcome-subtext text-muted mb-0">Join thousands of pet parents who trust us for their pet's care.</p>
+  </div>
+
+  <form class="register-form-wrapper d-flex flex-column gap-3">
+    
+    <div class="form-field-group">
+      <label class="form-input-label fw-semibold text-dark mb-2 d-block">Full Name</label>
+      <div class="input-with-vector position-relative">
+        <span class="inline-vector-icon">👤</span>
+        <input type="text" placeholder="Enter your full name" class="form-control petsphere-input-field padding-with-icon" required>
+      </div>
+    </div>
+
+    <div class="form-field-group">
+      <label class="form-input-label fw-semibold text-dark mb-2 d-block">Email Address</label>
+      <div class="input-with-vector position-relative">
+        <span class="inline-vector-icon">✉</span>
+        <input type="email" placeholder="Enter your email" class="form-control petsphere-input-field padding-with-icon" required autocomplete="email">
+      </div>
+    </div>
+
+    <div class="form-field-group">
+      <label class="form-input-label fw-semibold text-dark mb-2 d-block">Phone Number</label>
+      <div class="input-with-vector position-relative">
+        <span class="inline-vector-icon">📞</span>
+        <input type="tel" placeholder="Enter your phone number" class="form-control petsphere-input-field padding-with-icon" required>
+      </div>
+    </div>
+
+    <div class="form-field-group">
+      <label class="form-input-label fw-semibold text-dark mb-2 d-block">Password</label>
+      <div class="input-with-vector position-relative">
+        <span class="inline-vector-icon">🔒</span>
+        <input type="password" placeholder="Create a password" class="form-control petsphere-input-field padding-with-toggle" required #passInput>
+        <button type="button" class="password-mask-eye-btn" (click)="passInput.type = passInput.type === 'password' ? 'text' : 'password'">
+          <i class="fa-regular" [class.fa-eye]="passInput.type === 'password'" [class.fa-eye-slash]="passInput.type === 'text'"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-field-group">
+      <label class="form-input-label fw-semibold text-dark mb-2 d-block">Confirm Password</label>
+      <div class="input-with-vector position-relative">
+        <span class="inline-vector-icon">🔒</span>
+        <input type="password" placeholder="Confirm your password" class="form-control petsphere-input-field padding-with-toggle" required #confirmPassInput>
+        <button type="button" class="password-mask-eye-btn" (click)="confirmPassInput.type = confirmPassInput.type === 'password' ? 'text' : 'password'">
+          <i class="fa-regular" [class.fa-eye]="confirmPassInput.type === 'password'" [class.fa-eye-slash]="confirmPassInput.type === 'text'"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="meta-utilities-row d-flex align-items-start gap-2 my-1">
+      <input type="checkbox" class="form-check-input custom-checkbox-token mt-1" id="termsCheck" required>
+      <label class="remember-me-toggle text-muted small cursor-pointer" for="termsCheck">
+        I agree to the <a href="#" class="terms-link text-decoration-none fw-semibold">Terms & Conditions</a> and <a href="#" class="terms-link text-decoration-none fw-semibold">Privacy Policy</a>
+      </label>
+    </div>
+
+    <div class="action-buttons-master-stack d-flex flex-column gap-3 mt-2">
+      <button type="submit" class="btn btn-petsphere-primary-cta fw-semibold d-flex align-items-center justify-content-center gap-2 py-2-5">
+        <i class="fa-solid fa-paw"></i> Create Account
+      </button>
+    </div>
+
+  </form>
+
+  <div class="login-routing-footer text-center mt-4 mb-2">
+    <p class="mb-0 text-muted small">
+      Already have an account? <a routerLink="/auth/login" class="fw-bold login-redirect-link text-decoration-none ms-1">Login</a>
+    </p>
+  </div>
+
+</div>

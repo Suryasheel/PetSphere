@@ -1,0 +1,337 @@
+<div class="settings-wrapper-container animate-fade-in">
+
+    <div class="settings-header-block mb-4">
+        <h1 class="page-title fw-bold text-dark mb-1">Settings</h1>
+        <p class="page-subtitle text-muted mb-0">Manage your account and preferences</p>
+    </div>
+
+    <div class="settings-grid-layout">
+
+        <div class="settings-sub-navigation-sidebar">
+  <div class="nav-tabs-stack d-flex flex-column gap-1">
+    
+    <button class="setting-tab-link" 
+            [class.active]="activeTab === 'profile'" 
+            (click)="changeTab('profile')">
+      <i class="fa-regular fa-user"></i> <span>Profile</span>
+    </button>
+    
+    <button class="setting-tab-link" 
+            [class.active]="activeTab === 'parent-info'" 
+            (click)="changeTab('parent-info')">
+      <i class="fa-solid fa-id-card"></i> <span>Pet Parent Info</span>
+    </button>
+    
+    <button class="setting-tab-link" 
+            [class.active]="activeTab === 'security'" 
+            (click)="changeTab('security')">
+      <i class="fa-solid fa-lock"></i> <span>Security</span>
+    </button>
+    
+    <button class="setting-tab-link" 
+            [class.active]="activeTab === 'notifications'" 
+            (click)="changeTab('notifications')">
+      <i class="fa-regular fa-bell"></i> <span>Notifications</span>
+    </button>
+    
+    <button class="setting-tab-link" 
+            [class.active]="activeTab === 'privacy'" 
+            (click)="changeTab('privacy')">
+      <i class="fa-solid fa-shield-halved"></i> <span>Privacy</span>
+    </button>
+    
+    <button class="setting-tab-link" 
+            [class.active]="activeTab === 'appearance'" 
+            (click)="changeTab('appearance')">
+      <i class="fa-solid fa-palette"></i> <span>Appearance</span>
+    </button>
+    
+    <button class="setting-tab-link" 
+            [class.active]="activeTab === 'help'" 
+            (click)="changeTab('help')">
+      <i class="fa-regular fa-circle-question"></i> <span>Help & Support</span>
+    </button>
+
+  </div>
+</div>
+
+        <div class="settings-panels-content-container d-flex flex-column gap-4">
+
+            <div class="settings-white-workspace-card p-4" *ngIf="activeTab === 'profile'">
+                <div class="card-segment-header mb-3">
+                    <h5 class="segment-title fw-bold text-dark mb-1">Profile Information</h5>
+                    <p class="segment-subtitle text-muted small mb-0">Update your personal information</p>
+                </div>
+
+                <div class="profile-editor-flex-row">
+                    <form class="profile-data-form-fields flex-grow-1">
+                        <div class="mb-3">
+                            <label class="form-label-custom mb-2">Full Name</label>
+                            <input type="text" class="form-control custom-input-style" value="Rohan Kumar">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label-custom mb-2">Email Address</label>
+                            <input type="email" class="form-control custom-input-style" value="rohan.kumar@email.com">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label-custom mb-2">Phone Number</label>
+                            <input type="text" class="form-control custom-input-style" value="+91 98765 43210">
+                        </div>
+                    </form>
+
+                    <div class="avatar-uploader-sidebar-widget text-center">
+                        <div class="avatar-interactive-wrapper position-relative mx-auto mb-2">
+                            <img src="assets/images/rohan-avatar.png" alt="Rohan Kumar"
+                                class="uploader-preview-avatar rounded-circle">
+                            <button type="button"
+                                class="btn-avatar-camera-trigger position-absolute d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-camera"></i>
+                            </button>
+                        </div>
+                        <span class="avatar-constraints-text text-muted d-block">JPG, PNG. Max size 2MB</span>
+                    </div>
+                </div>
+
+                <div class="form-action-footer border-top pt-3 text-end">
+                    <button type="submit" class="btn btn-primary-indigo-solid d-inline-flex align-items-center gap-2">
+                        <i class="fa-regular fa-floppy-disk"></i>
+                        <span>Save Changes</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-white-workspace-card p-4" *ngIf="activeTab === 'profile'">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div class="card-segment-header">
+                        <h5 class="segment-title fw-bold text-dark mb-1">Change Password</h5>
+                        <p class="segment-subtitle text-muted small mb-0">Update your password</p>
+                    </div>
+                    <button type="button" class="btn btn-primary-indigo-solid d-inline-flex align-items-center gap-2">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Change Password</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-white-workspace-card p-4 animate-fade-in" *ngIf="activeTab === 'parent-info'">
+                <div class="card-segment-header mb-4">
+                    <h5 class="segment-title fw-bold text-dark mb-1">Pet Parent Information</h5>
+                    <p class="segment-subtitle text-muted small mb-0">Manage your residential address and emergency
+                        contacts</p>
+                </div>
+
+                <form class="row g-3">
+                    <div class="col-md-12">
+                        <label class="form-label-custom mb-2">Residential Address</label>
+                        <input type="text" class="form-control custom-input-style"
+                            value="123, Sector 62, Noida Extension">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-custom mb-2">City</label>
+                        <input type="text" class="form-control custom-input-style" value="Noida">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label-custom mb-2">State / PIN Code</label>
+                        <input type="text" class="form-control custom-input-style" value="Uttar Pradesh - 201301">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label-custom mb-2">Emergency Contact Number</label>
+                        <input type="text" class="form-control custom-input-style" value="+91 98765 00000">
+                    </div>
+                    <div class="col-md-12 text-end border-top pt-3 mt-4">
+                        <button type="submit" class="btn btn-primary-indigo-solid">Save Parent Profile</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="settings-white-workspace-card p-4 animate-fade-in" *ngIf="activeTab === 'security'">
+                <div class="card-segment-header mb-4">
+                    <h5 class="segment-title fw-bold text-dark mb-1">Security & Authentication</h5>
+                    <p class="segment-subtitle text-muted small mb-0">Keep your account safe and monitor recent sessions
+                    </p>
+                </div>
+
+                <form class="d-flex flex-column gap-3 mb-4">
+                    <div>
+                        <label class="form-label-custom mb-2">Current Password</label>
+                        <input type="password" class="form-control custom-input-style" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label class="form-label-custom mb-2">New Password</label>
+                        <input type="password" class="form-control custom-input-style"
+                            placeholder="Minimum 8 characters">
+                    </div>
+                    <div>
+                        <label class="form-label-custom mb-2">Confirm New Password</label>
+                        <input type="password" class="form-control custom-input-style"
+                            placeholder="Re-type new password">
+                    </div>
+                    <div class="text-end border-top pt-3 mt-2">
+                        <button type="submit" class="btn btn-primary-indigo-solid">Update Password</button>
+                    </div>
+                </form>
+
+                <div class="border-top pt-4 mt-2">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1" style="font-size: 0.92rem;">Two-Factor Authentication
+                                (2FA)</h6>
+                            <p class="text-muted small mb-0">Add an extra layer of security to your account via phone
+                                verification.</p>
+                        </div>
+                        <div class="form-check form-switch custom-toggle-switch">
+                            <input class="form-check-input" type="checkbox" checked>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-white-workspace-card p-4 animate-fade-in" *ngIf="activeTab === 'notifications'">
+                <div class="card-segment-header mb-4">
+                    <h5 class="segment-title fw-bold text-dark mb-1">Notification Preferences</h5>
+                    <p class="segment-subtitle text-muted small mb-0">Choose how and when you want to receive alerts</p>
+                </div>
+
+                <div class="notification-options-table-list d-flex flex-column gap-3">
+                    <div
+                        class="toggle-row-item d-flex align-items-center justify-content-between p-2 border-bottom pb-3">
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1" style="font-size: 0.9rem;">Vaccination Due Alerts</h6>
+                            <p class="text-muted small mb-0">Get notified 48 hours before any vaccination schedules.</p>
+                        </div>
+                        <div class="form-check form-switch custom-toggle-switch">
+                            <input class="form-check-input" type="checkbox" checked>
+                        </div>
+                    </div>
+                    <div
+                        class="toggle-row-item d-flex align-items-center justify-content-between p-2 border-bottom pb-3">
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1" style="font-size: 0.9rem;">Appointment Reminders</h6>
+                            <p class="text-muted small mb-0">Receive continuous updates regarding booking confirmations
+                                and timings.</p>
+                        </div>
+                        <div class="form-check form-switch custom-toggle-switch">
+                            <input class="form-check-input" type="checkbox" checked>
+                        </div>
+                    </div>
+                    <div class="toggle-row-item d-flex align-items-center justify-content-between p-2">
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1" style="font-size: 0.9rem;">Promotional offers &
+                                Newsletters</h6>
+                            <p class="text-muted small mb-0">Occotional updates regarding premium brand discounts or new
+                                clinics near you.</p>
+                        </div>
+                        <div class="form-check form-switch custom-toggle-switch">
+                            <input class="form-check-input" type="checkbox">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-white-workspace-card p-4 animate-fade-in" *ngIf="activeTab === 'privacy'">
+                <div class="card-segment-header mb-4">
+                    <h5 class="segment-title fw-bold text-dark mb-1">Privacy & Data Control</h5>
+                    <p class="segment-subtitle text-muted small mb-0">Control the visibility of your pet records and
+                        download datasets</p>
+                </div>
+
+                <div class="d-flex flex-column gap-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1" style="font-size: 0.9rem;">Public Pet Profile Visibility
+                            </h6>
+                            <p class="text-muted small mb-0">Allow partner veterinary networks to instantly fetch your
+                                pet history via ID scan.</p>
+                        </div>
+                        <div class="form-check form-switch custom-toggle-switch">
+                            <input class="form-check-input" type="checkbox" checked>
+                        </div>
+                    </div>
+
+                    <div class="border-top pt-4">
+                        <h6 class="fw-bold text-dark mb-1" style="font-size: 0.9rem;">Export Data</h6>
+                        <p class="text-muted small mb-3">Download a complete backup report of all your health timelines
+                            and prescription documents in PDF format.</p>
+                        <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-2"
+                            style="border-radius: 10px; font-size: 0.84rem; font-weight: 600;">
+                            <i class="fa-solid fa-download"></i> <span>Download Data Archive</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-white-workspace-card p-4 animate-fade-in" *ngIf="activeTab === 'appearance'">
+                <div class="card-segment-header mb-4">
+                    <h5 class="segment-title fw-bold text-dark mb-1">Appearance Settings</h5>
+                    <p class="segment-subtitle text-muted small mb-0">Personalize your system workspace visual theme
+                        layout</p>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="theme-card-option-box text-center p-3 active">
+                            <div class="theme-mockup-preview light-theme mb-2">
+                                <div class="mini-bar"></div>
+                                <div class="mini-content"></div>
+                            </div>
+                            <span class="fw-semibold text-dark small">Light Mode</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="theme-card-option-box text-center p-3">
+                            <div class="theme-mockup-preview dark-theme mb-2">
+                                <div class="mini-bar"></div>
+                                <div class="mini-content"></div>
+                            </div>
+                            <span class="fw-semibold text-dark small">Dark Mode</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="theme-card-option-box text-center p-3">
+                            <div class="theme-mockup-preview auto-theme mb-2">
+                                <div class="mini-split-left"></div>
+                                <div class="mini-split-right"></div>
+                            </div>
+                            <span class="fw-semibold text-dark small">System Sync</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-white-workspace-card p-4 animate-fade-in" *ngIf="activeTab === 'help'">
+                <div class="card-segment-header mb-4">
+                    <h5 class="segment-title fw-bold text-dark mb-1">Help & Customer Support</h5>
+                    <p class="segment-subtitle text-muted small mb-0">Find tutorials or connect with our support desk
+                        operators</p>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="support-card-link p-3 border d-flex align-items-center gap-3">
+                            <div class="support-icon bg-soft-indigo"><i class="fa-solid fa-book-open"></i></div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0" style="font-size: 0.88rem;">Comprehensive User Guide
+                                </h6>
+                                <p class="text-muted small mb-0">Learn how to configure pet metrics logs.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="support-card-link p-3 border d-flex align-items-center gap-3">
+                            <div class="support-icon bg-soft-green"><i class="fa-solid fa-headset"></i></div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0" style="font-size: 0.88rem;">Live Agent Support Chat
+                                </h6>
+                                <p class="text-muted small mb-0">Get direct 24/7 assistant troubleshooting.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

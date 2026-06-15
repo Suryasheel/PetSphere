@@ -1,0 +1,352 @@
+@use 'assets/styles/variables' as global;
+
+.my-pets-wrapper-container {
+  width: 100%;
+  padding: 8px 4px;
+}
+
+// 🎯 HEADER BLOCK ELEMENTS
+.pets-header-flex-row {
+  .page-main-title {
+    font-family: global.$font-family-headings, sans-serif !important;
+    font-size: 1.6rem;
+    letter-spacing: -0.4px;
+    color: #0F172A !important;
+  }
+  
+  .page-subtitle-text {
+    font-size: 0.88rem;
+    color: #64748B !important;
+    font-weight: 400;
+  }
+}
+
+// 🎯 SPEC MATCH: Premium Solid Add Pet CTA Button
+.btn-primary-solid-add-pet {
+  background-color: #6366F1 !important; // Primary Theme Indigo Indigo Palette
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 10px 20px !important;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    background-color: #4F46E5 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3);
+  }
+}
+
+// 🎯 CORE 3-COLUMN GRID SYSTEM
+.pets-management-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); // 3 Balanced Columns matching specification layouts
+  gap: 20px;
+  width: 100%;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: repeat(2, 1fr); // Responsive Split Track for Tablets
+  }
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr; // Fluid block track execution for mobile formats
+  }
+}
+
+// 🎯 SPEC MATCH: Individual Detailed Pet Card Architecture
+.pet-detailed-card {
+  background: #FFFFFF !important;
+  border: 1px solid #EEF2F6;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(148, 163, 184, 0.02);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(148, 163, 184, 0.06);
+  }
+
+  // Visual frame height containment layout block
+  .card-visual-top-segment {
+    height: 165px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    
+    // Subtle background tint shifts matching core mockup profiles
+    &.bg-accent-bruno { background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%); }
+    &.bg-accent-luna  { background: linear-gradient(180deg, #FAFAFA 0%, #F4F4F5 100%); }
+    &.bg-accent-max   { background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%); }
+  }
+
+  .pet-full-display-avatar {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    display: block;
+    z-index: 2;
+  }
+
+  // Context Dot Dropdown Actions Pin
+  .btn-card-context-menu {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(241, 245, 249, 0.6) !important;
+    color: #64748B !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+    }
+  }
+
+  // 🎯 SPEC MATCH: Custom Heart Pin Element
+  .favorite-heart-badge-pin {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    color: #EF4444 !important; // Vibrant red color fill token for favorite targets
+    background: #FFE4E6;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.15);
+  }
+
+  // Metadata Context Segment
+  .card-info-bottom-segment {
+    padding: 18px 20px 20px 20px;
+
+    .pet-profile-name {
+      font-size: 1.1rem;
+      color: #0F172A;
+      letter-spacing: -0.3px;
+    }
+
+    .pet-breed-spec {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #94A3B8 !important;
+    }
+  }
+
+  // Spec Pill Meta Content Badges
+  .pet-meta-spec-tags-row {
+    .meta-inline-pill {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #64748B;
+      display: inline-flex;
+      align-items: center;
+      
+      i {
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  // 🎯 SPEC MATCH: Health Progression Track Element Bar
+  .pet-health-bar-progress-wrapper {
+    padding-top: 12px;
+    border-top: 1px solid #F1F5F9;
+
+    .health-percentage-lbl {
+      font-size: 1rem;
+      color: #0F172A;
+      letter-spacing: -0.2px;
+    }
+
+    .health-status-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .progress-track-rail {
+      width: 100%;
+      height: 6px;
+      background-color: #F1F5F9;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill-lane {
+      height: 100%;
+      border-radius: 10px;
+      
+      &.bar-bg-green       { background-color: #22C55E; } // Bruno flat accent rate
+      &.bar-bg-green-light { background-color: #4ADE80; } // Luna fluid match bar
+      &.bar-bg-orange      { background-color: #F97316; } // Max warning line metric state
+    }
+  }
+}
+
+// 🎯 SPEC MATCH: Full Width Horizontal Dashed Target Add Block Slot
+.btn-full-width-dashed-add-pet-row {
+  background: #FFFFFF !important;
+  border: 1px dashed #CBD5E1 !important; // Dotted perimeter frame borders
+  border-radius: 16px !important;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    background-color: #F8FAFC !important;
+    border-color: #6366F1 !important;
+
+    .horizontal-plus-badge {
+      background-color: #6366F1 !important;
+      color: #FFFFFF !important;
+      transform: scale(1.05);
+    }
+    .horizontal-action-lbl {
+      color: #4F46E5 !important;
+    }
+  }
+
+  .horizontal-plus-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #6366F1; // Centered small circular tracker context base color fill
+    color: #FFFFFF !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    box-shadow: 0 2px 6px rgba(99, 102, 241, 0.15);
+    transition: all 0.2s ease;
+  }
+
+  .horizontal-action-lbl {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6366F1;
+    letter-spacing: -0.1px;
+    transition: color 0.15s ease;
+  }
+}
+
+// 🔲 OVERLAY LAYERS BLUR PATTERN
+.custom-modal-backdrop-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1060;
+  background-color: rgba(15, 23, 42, 0.4); // Deep charcoal tint overlay
+  backdrop-filter: blur(6px); // Clean glassmorphic effect
+}
+
+// 🏢 MODAL ARCHITECTURE LAYOUT
+.modal-workspace-card {
+  width: 100%;
+  max-width: 540px;
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  border-color: #EEF2F6 !important;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.12) !important;
+
+  .header-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    &.bg-soft-indigo { background-color: #EEF2FF; color: #6366F1; }
+  }
+}
+
+// ❌ ROUND CLOSE MODAL AXIS BUTTON
+.btn-close-modal-round {
+  border: none;
+  background: #F1F5F9;
+  color: #64748B;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  transition: all 0.15s ease;
+  &:hover { background: #E2E8F0; color: #0F172A; }
+}
+
+// 📐 DASHED HOVER ADD TILES
+.dashed-add-pet-tile-card {
+  border: 2px dashed #CBD5E1;
+  background-color: #F8FAFC;
+  border-radius: 16px;
+  cursor: pointer;
+  min-height: 250px;
+  transition: all 0.2s ease;
+
+  .plus-icon-circle-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #EEF2FF;
+    color: #6366F1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+  }
+
+  &:hover {
+    border-color: #6366F1;
+    background-color: #FFFFFF;
+    box-shadow: 0 12px 24px rgba(99, 102, 241, 0.04);
+    .plus-icon-circle-wrapper { background-color: #6366F1; color: #FFFFFF; }
+  }
+}
+
+// 🏷️ COMPACT BADGES THEMES
+.badge-excellent { background-color: #DCFCE7; color: #15803D; }
+.badge-good      { background-color: #CCFBF1; color: #0F766E; }
+.badge-fair      { background-color: #FEF3C7; color: #B45309; }
+
+.custom-mini-progressbar {
+  height: 6px !important;
+  background-color: #E2E8F0;
+  border-radius: 10px;
+  overflow: hidden;
+  .bg-success-green { background-color: #22C55E; }
+  .bg-warning-orange { background-color: #0EA5E9; }
+  .bg-danger-red    { background-color: #F59E0B; }
+}
+
+// ⏳ SMOOTH RIGGING INTERACTION
+.animate-scale-up {
+  animation: scaleUpFrame 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes scaleUpFrame {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}

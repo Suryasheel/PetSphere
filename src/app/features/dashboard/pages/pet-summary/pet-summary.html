@@ -1,0 +1,108 @@
+<div class="pet-summary-dashboard-wrapper p-4">
+  
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="fw-bold text-dark mb-1">My Pets</h4>
+      <p class="text-muted small mb-0">Manage your pets and their health matrix seamlessly</p>
+    </div>
+    <button class="btn btn-brand-primary d-inline-flex align-items-center gap-2 px-4 py-2" (click)="toggleModal(true)">
+      <i class="fa-solid fa-plus"></i> <span class="fw-semibold">Add New Pet</span>
+    </button>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4 col-lg-3" *ngFor="let pet of petList">
+      <div class="settings-white-workspace-card pet-interactive-card p-3 border text-center h-100 position-relative">
+        <div class="pet-avatar-frame mx-auto mb-3">
+          <img [src]="pet.image" [alt]="pet.name" class="img-fluid rounded-circle object-fit-cover w-50">
+        </div>
+        <h5 class="fw-bold text-dark mb-1">{{ pet.name }}</h5>
+        <p class="text-muted small mb-2">{{ pet.breed }}</p>
+        
+        <div class="d-flex justify-content-center gap-3 text-muted small mb-3 border-bottom pb-2">
+          <span><i class="fa-solid fa-venus-mars me-1"></i> {{ pet.gender }}</span>
+          <span><i class="fa-regular fa-clock me-1"></i> {{ pet.age }}</span>
+        </div>
+
+        <div class="health-summary-panel text-start pt-1">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="fw-bold text-dark h6 mb-0">{{ pet.healthScore }}%</span>
+            <span class="badge" 
+                  [ngClass]="{
+                    'badge-excellent': pet.healthStatus === 'Excellent',
+                    'badge-good': pet.healthStatus === 'Good',
+                    'badge-fair': pet.healthStatus === 'Fair'
+                  }">{{ pet.healthStatus }}</span>
+          </div>
+          <div class="progress custom-mini-progressbar">
+            <div class="progress-bar" 
+                 [ngClass]="{
+                   'bg-success-green': pet.healthStatus === 'Excellent',
+                   'bg-warning-orange': pet.healthStatus === 'Good',
+                   'bg-danger-red': pet.healthStatus === 'Fair'
+                 }"
+                 [style.width.%]="pet.healthScore"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-lg-3">
+      <div class="dashed-add-pet-tile-card d-flex flex-column align-items-center justify-content-center p-4 h-100 text-center" 
+           (click)="toggleModal(true)">
+        <div class="plus-icon-circle-wrapper mb-2">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+        <span class="fw-semibold text-indigo">Add New Pet</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-modal-backdrop-container d-flex align-items-center justify-content-center" *ngIf="isModalOpen">
+    <div class="modal-workspace-card animate-scale-up p-4 shadow-lg border">
+      
+      <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+        <div class="d-flex align-items-center gap-2">
+          <div class="header-icon bg-soft-indigo text-indigo"><i class="fa-solid fa-shield-dog"></i></div>
+          <h5 class="fw-bold text-dark mb-0">Add a New Furry Member</h5>
+        </div>
+        <button class="btn-close-modal-round" (click)="toggleModal(false)"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form (ngSubmit)="onAddPetSubmit()">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label-custom mb-2">Pet Name *</label>
+            <input type="text" name="name" class="form-control custom-input-style" [(ngModel)]="newPet.name" placeholder="e.g., Rocky" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-custom mb-2">Pet Breed *</label>
+            <input type="text" name="breed" class="form-control custom-input-style" [(ngModel)]="newPet.breed" placeholder="e.g., Labrador" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-custom mb-2">Gender *</label>
+            <select name="gender" class="form-select custom-input-style" [(ngModel)]="newPet.gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-custom mb-2">Age Context *</label>
+            <input type="text" name="age" class="form-control custom-input-style" [(ngModel)]="newPet.age" placeholder="e.g., 1 Year, 6 Months" required>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label-custom mb-2">Initial Health Core Score (0 - 100)</label>
+            <input type="number" name="healthScore" class="form-control custom-input-style" [(ngModel)]="newPet.healthScore" min="0" max="100">
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 border-top pt-3 mt-4">
+          <button type="button" class="btn btn-light-cancel px-4" (click)="toggleModal(false)">Cancel</button>
+          <button type="submit" class="btn btn-primary-indigo-solid px-4">Register Pet</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+</div>

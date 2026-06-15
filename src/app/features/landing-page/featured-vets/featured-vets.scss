@@ -1,0 +1,130 @@
+@use 'assets/styles/variables' as global;
+
+.featured-vets-section {
+  background-color: #FFFFFF;
+}
+
+// Section Title Configuration
+.vets-section-title {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: global.$font-weight-bold;
+  color: global.$text-dark-heading;
+  letter-spacing: global.$letter-spacing-tight;
+}
+
+
+.paw-icon-token {
+  font-size: 1.3rem;
+}
+
+// View All Link Hover Vector Action
+.view-all-link {
+  font-family: global.$font-family-body !important;
+  font-size: 0.92rem;
+  color: global.$brand-primary !important;
+  transition: opacity 0.2s;
+
+  .arrow-spin {
+    display: inline-block;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover {
+    opacity: 0.85;
+    .arrow-spin {
+      transform: translateX(4px);
+    }
+  }
+}
+
+// Premium Card Structures
+.vet-premium-card {
+  background: #FFFFFF !important;
+  border-radius: 20px !important; // Rounded borders as per Figma mockup
+  border: 1px solid #F1F5F9 !important;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.05) !important;
+  }
+}
+
+// Image Frame Handler
+.vet-img-wrapper {
+  width: 100%;
+  height: 190px; // Unified height threshold for profile graphics
+  background-color: #F8FAFC;
+  overflow: hidden;
+}
+
+.vet-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; // Cover alignment avoids stretch artifacts
+  object-position: center top;
+}
+
+// Typography Parameters (Inherits Inter/Poppins smoothly)
+.vet-name {
+  font-family: global.$font-family-headings !important;
+  font-size: 1.1rem;
+  font-weight: global.$font-weight-bold;
+  color: global.$text-dark-heading;
+}
+
+.verified-badge-icon {
+  color: global.$brand-primary; // Exact signature matching check marker
+  display: inline-flex;
+}
+
+.vet-specialty {
+  font-family: global.$font-family-body !important;
+  font-size: 0.85rem;
+  font-weight: global.$font-weight-medium;
+  letter-spacing: 0.1px;
+}
+
+// Ratings Text Elements
+.rating-container {
+  font-size: 0.8rem;
+}
+
+.stars-gold {
+  letter-spacing: 1px;
+}
+
+.rating-value-text {
+  font-family: global.$font-family-body !important;
+}
+
+.review-count-text {
+  font-family: global.$font-family-body !important;
+  color: #94A3B8 !important;
+  font-size: 0.78rem;
+  margin-left: 2px;
+}
+
+// Location Vector Meta Segments
+.vet-metadata-box {
+  border-color: #F1F5F9 !important;
+}
+
+.meta-item {
+  font-family: global.$font-family-body !important;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.meta-icon {
+  font-size: 0.9rem;
+}
+
+.meta-text {
+  color: global.$text-dark-heading;
+  
+  &.text-muted {
+    color: #64748B !important; // Muted secondary text mapping
+  }
+}

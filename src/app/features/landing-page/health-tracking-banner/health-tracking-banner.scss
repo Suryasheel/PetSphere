@@ -1,0 +1,146 @@
+@use 'assets/styles/variables' as global;
+
+.health-tracking-section {
+  background-color: #FFFFFF;
+  padding-top: 0;
+}
+
+// Full Container Base Box Matrix
+.health-ui-wrapper {
+  background: linear-gradient(180deg, #F5F3FF 0%, #F1F5F9 100%) !important; // Precise soft background matching tone
+  border-radius: 28px !important; // Smooth card corner values
+  border: 1px solid rgba(99, 102, 241, 0.04);
+//   min-height: 440px;
+  display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+// 1. Top Stack Graphics Alignment
+.graphics-top-stack-frame {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  // height: 200px; // Keeps height bounded to prevent layout text clipping
+  z-index: 2;
+}
+
+.ui-centered-phone-graphic {
+//   max-height: 190px;
+  width: 100%;
+  object-fit: contain;
+  margin-right: -25px; // Negative offset matching layout composition
+}
+
+.ui-overlap-pets-graphic {
+  max-height: 155px;
+  width: auto;
+  object-fit: contain;
+  position: relative;
+  z-index: 3; // Places pet structure safely on front layer
+}
+
+// 2. Bottom Typography Configuration
+.layout-content-base-row {
+  position: relative;
+  z-index: 5;
+}
+
+.ui-kicker-tag {
+  font-family: global.$font-family-body !important;
+  font-size: 0.8rem;
+  color: global.$brand-primary;
+  letter-spacing: 0.8px;
+}
+
+.ui-display-headline {
+  font-family: global.$font-family-headings !important;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: global.$font-weight-bold;
+  color: global.$text-dark-heading;
+  line-height: 1.2;
+  letter-spacing: global.$letter-spacing-tight;
+}
+
+.ui-description-copy {
+  font-family: global.$font-family-body !important;
+  font-size: 0.95rem;
+  color: #475569 !important; // Slate description tone
+  line-height: 1.5;
+}
+
+// Interactive Triggers
+.btn-indigo-solid {
+  font-family: global.$font-family-body !important;
+  background-color: global.$brand-primary !important;
+  color: #FFFFFF !important;
+  border-radius: 12px !important;
+  font-size: 0.9rem;
+  border: none !important;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-white-pill {
+  font-family: global.$font-family-body !important;
+  background-color: #FFFFFF !important;
+  color: global.$text-dark-heading !important;
+  border: 1px solid global.$border-color !important;
+  border-radius: 12px !important;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #F8FAFC !important;
+  }
+}
+
+// Absolute Floating Point Matrix Decoration
+.ui-dot-matrix-right {
+  position: absolute;
+  top: 15%;
+  right: 6%;
+  width: 60px;
+  height: 90px;
+  opacity: 0.35;
+  background-image: radial-gradient(#6366F1 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+.ui-dot-matrix-left {
+  position: absolute;
+  top: 40%;
+  left: 2%;
+  width: 40px;
+  height: 80px;
+  opacity: 0.25;
+  background-image: radial-gradient(#6366F1 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+// Mobile Screen Adaptation Handler
+@media (max-width: 767.98px) {
+  .graphics-top-stack-frame {
+    height: 160px;
+    margin-bottom: 25px;
+  }
+  .ui-centered-phone-graphic {
+    max-height: 150px;
+  }
+  .ui-overlap-pets-graphic {
+    max-height: 120px;
+  }
+  .layout-content-base-row {
+    .col-10 {
+      width: 100% !important;
+      text-align: center !important;
+      padding-left: 0 !important;
+    }
+  }
+  .dynamic-btn-group {
+    justify-content: center !important;
+  }
+}

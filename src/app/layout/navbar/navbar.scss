@@ -1,0 +1,72 @@
+@use 'styles' as global;
+
+.navbar-brand-text {
+  font-weight: global.$font-weight-heavy;
+  color: global.$text-dark-heading;
+  letter-spacing: -0.5px;
+  font-size: 1.5rem;
+}
+
+.text-secondary-custom {
+  color: global.$text-muted-slate !important;
+  font-weight: global.$font-weight-medium;
+  transition: color 0.2s ease-in-out;
+  font-size: 0.9rem;
+
+  &:hover {
+    color: global.$brand-primary !important;
+  }
+}
+
+.nav-link.active {
+  color: global.$brand-primary !important;
+  font-weight: global.$font-weight-semibold;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: global.$brand-primary;
+    border-radius: 10px;
+  }
+}
+
+.btn-brand-primary {
+  background-color: global.$brand-primary !important;
+  border-color: global.$brand-primary !important;
+  color: #ffffff !important;
+  font-weight: global.$font-weight-semibold;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+.btn-white-pill{
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.btn-login-custom {
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  color: global.$text-dark-heading !important;
+  font-weight: global.$font-weight-semibold;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: #F8FAFC !important;
+    border-color: #E2E8F0 !important;
+  }
+}
+
+.premium-navbar-shadow {
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02) !important;
+}

@@ -1,0 +1,166 @@
+@use 'assets/styles/variables' as global;
+
+.sidebar-container {
+  background-color: #FFFFFF !important;
+  height: 100vh;
+  font-family: global.$font-family-body, system-ui, -apple-system, sans-serif !important;
+  display: flex;
+  flex-direction: column;
+}
+
+// Brand Layout Configuration
+.sidebar-brand-wrapper {
+  .brand-vector-box {
+    width: 32px;
+    height: 32px;
+    background-color: #6366F1; // Royal Purple Tone
+    color: #FFFFFF;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .brand-text-logo {
+    font-family: global.$font-family-headings, sans-serif !important;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: -0.5px;
+  }
+}
+
+// Menu Navigation Engine Rows
+.menu-link-row {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #64748B !important; // Muted smooth Slate blue label text
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-left: -4px;
+  margin-right: -4px;
+
+  .link-inner-content {
+    z-index: 2;
+  }
+
+  .custom-ui-icon {
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.85;
+  }
+
+  // Hidden left vertical state bar line anchor hidden by default
+  .active-left-indicator {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 0px; // Starts collapsed animation state
+    background-color: #6366F1;
+    border-radius: 0 4px 4px 0;
+    transition: height 0.2s ease;
+  }
+
+  &:hover {
+    background-color: #F8FAFC;
+    color: #1E293B !important;
+  }
+
+  // 🌟 EXACT MATCH SPEC: Active link selector tokens
+  &.active-tab {
+    background-color: #EEF2FF !important; // Delicate active soft background panel
+    color: #6366F1 !important; // Bold indigo color string highlight
+    font-weight: 600;
+
+    .custom-ui-icon {
+      opacity: 1;
+    }
+
+    .active-left-indicator {
+      height: 24px; // Expands perfectly on active trigger
+    }
+  }
+}
+
+// Precise Count Pill
+.badge-purple-counter {
+  background-color: #6366F1 !important;
+  color: #FFFFFF !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+}
+
+.logout-row:hover {
+  background-color: #FEF2F2 !important;
+  color: #EF4444 !important;
+}
+
+// 🎯 FIX: Book Appointment Card Layout Repair
+.promo-box-card {
+  background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%) !important; // Gentle gradient card block
+  border-radius: 16px;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .promo-card-title {
+    font-size: 0.88rem;
+    color: #1E293B;
+    line-height: 1.35;
+  }
+
+  .promo-card-subtitle {
+    font-size: 0.72rem;
+    color: #64748B !important;
+    line-height: 1.4;
+  }
+
+  .btn-promo-purple {
+    background-color: #6366F1 !important;
+    color: #FFFFFF !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 14px !important;
+    border-radius: 10px;
+    border: none;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #4F46E5 !important;
+    }
+  }
+}
+
+// Right corner absolute dog image fix
+.promo-dog-frame {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 90px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 0 0 16px 0; // Clips perfect along right-bottom container border radii
+  z-index: 1;
+
+  .promo-dog-img-cropped {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}

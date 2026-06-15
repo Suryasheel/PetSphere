@@ -1,0 +1,177 @@
+<div class="vet-profile-page-container p-4">
+
+  <div class="mb-4 d-flex justify-content-between align-items-center">
+    <a routerLink="/dashboard/vets" class="btn-back-link">
+      <i class="fa-solid fa-arrow-left"></i> <span>Back to Veterinarians</span>
+    </a>
+  </div>
+
+  <ng-container *ngIf="vet">
+
+    <!-- ── HERO BILLBOARD ── -->
+    <div class="billboard-profile-card mb-4 overflow-hidden border">
+      <div class="row g-0">
+        <div class="col-md-3 col-lg-2 position-relative">
+          <div class="billboard-image-frame">
+            <img [src]="vet.image" [alt]="vet.name"
+                 class="img-fluid object-fit-cover w-100 h-100"
+                 onerror="this.src='https://cdn-icons-png.flaticon.com/512/387/387561.png'">
+          </div>
+        </div>
+        <div class="col-md-9 col-lg-10">
+          <div class="p-4 p-lg-5 d-flex flex-column justify-content-center h-100">
+            <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+              <h2 class="fw-bold mb-0 profile-main-title">{{ vet.name }}</h2>
+              <span class="badge badge-verified-pill">
+                <i class="fa-solid fa-circle-check"></i> Verified
+              </span>
+            </div>
+            <p class="text-brand-primary fw-semibold fs-5 mb-3">{{ vet.specialties[0] }}</p>
+            <div class="d-flex flex-wrap align-items-center gap-3 text-muted small">
+              <span class="meta-chip">
+                <i class="fa-solid fa-hospital icon-indigo"></i> {{ vet.clinic }}
+              </span>
+              <span class="meta-chip">
+                <i class="fa-solid fa-location-dot icon-red"></i> {{ vet.location }}
+              </span>
+              <span class="meta-chip">
+                <i class="fa-solid fa-star icon-amber"></i>
+                <strong class="text-dark">{{ vet.rating }}</strong>&nbsp;· 124 reviews
+              </span>
+              <span class="meta-chip available-chip">
+                <i class="fa-solid fa-circle text-success" style="font-size:8px;"></i> Available today
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STAT STRIP ── -->
+    <div class="row g-3 mb-4">
+      <div class="col-4">
+        <div class="stat-card border text-center">
+          <div class="stat-num">{{ vet.experience || '8+' }}</div>
+          <div class="stat-label">Years experience</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="stat-card border text-center">
+          <div class="stat-num">{{ vet.reviewsCount || '1.2k' }}</div>
+          <div class="stat-label">Pets treated</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="stat-card border text-center">
+          <div class="stat-num">{{ vet.rating }}</div>
+          <div class="stat-label">Avg. rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MAIN CONTENT ── -->
+    <div class="row g-4">
+
+      <!-- LEFT: About / Specialties / Education -->
+      <div class="col-12 col-lg-7 col-xl-8">
+
+        <!-- About -->
+        <div class="details-content-card p-4 mb-4 border">
+          <h5 class="section-title-tag mb-3">About</h5>
+          <p class="text-muted lh-lg mb-0 description-text">{{ vet.bio }}</p>
+        </div>
+
+        <!-- Specialties -->
+        <div class="details-content-card p-4 mb-4 border">
+          <h5 class="section-title-tag mb-3">Specialties</h5>
+          <div class="d-flex flex-wrap gap-2">
+            <span *ngFor="let s of vet.specialties" class="specialty-pill">{{ s }}</span>
+            <!-- Fallback pills if vet.specialties is not set -->
+            <ng-container *ngIf="!vet.specialties">
+              <span class="specialty-pill">Soft Tissue Surgery</span>
+              <span class="specialty-pill">Diagnostics</span>
+              <span class="specialty-pill">Preventive Care</span>
+              <span class="specialty-pill">Small Animals</span>
+            </ng-container>
+          </div>
+        </div>
+
+        <div class="settings-white-workspace-card p-4 border">
+          <h5 class="fw-bold text-dark mb-3">Education & Expertise</h5>
+          <div class="d-flex flex-column gap-3">
+            <div *ngFor="let e of vet.educations; let i = index" class="d-flex align-items-start gap-3 text-muted small">
+              <div class="bg-soft-indigo text-indigo rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; flex-shrink: 0;">
+                <i [class]="i === 0 ? 'fa-solid fa-graduation-cap' : 'fa-solid fa-certificate'"></i>
+              </div>
+              <div>
+                <span class="d-block text-dark fw-semibold">{{ e }}</span>
+                <span>Certified Veterinary Professional Degree</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="settings-white-workspace-card p-4 border position-sticky" style="top: 24px;">
+          <div class="d-flex align-items-baseline gap-2 mb-3">
+            <span class="consult-fee">{{ vet.fees || '₹499' }}</span>
+            <span class="text-muted small">consultation fee</span>
+          </div>
+          <hr class="booking-divider mb-3">
+
+          <h5 class="fw-bold text-dark mb-3">Available Slots</h5>
+          <div class="slots-pill-grid mb-4">
+            <button *ngFor="let slot of vet.availableSlots"
+                    class="btn btn-slot-pill-trigger"
+                    [class.slot-active]="selectedSlot === slot"
+                    (click)="selectedSlot = slot">
+              <i class="fa-regular fa-clock me-1"></i>{{ slot }}
+            </button>
+          </div>
+
+          <div *ngIf="!selectedSlot" class="bg-light p-3 rounded-3 border d-flex gap-2 align-items-start mb-4">
+            <i class="fa-solid fa-circle-info text-indigo mt-1"></i>
+            <p class="text-muted x-small mb-0">Select a slot to proceed with your booking.</p>
+          </div>
+
+          <!-- 📝 Conditional Booking Form -->
+          <div *ngIf="selectedSlot" class="booking-form-fields animate-fade-in mb-4">
+            <div class="mb-3">
+              <label class="text-muted x-small fw-bold text-uppercase mb-1 d-block">Pet Name</label>
+              <input type="text" class="form-control filter-field-input" 
+                     placeholder="e.g. Bruno" [(ngModel)]="bookingData.petName">
+            </div>
+            <div class="mb-0">
+              <label class="text-muted x-small fw-bold text-uppercase mb-1 d-block">Reason for visit</label>
+              <textarea class="form-control filter-field-input" rows="2" 
+                        placeholder="Checkup, vaccination, etc..." [(ngModel)]="bookingData.reason"></textarea>
+            </div>
+          </div>
+
+          <div class="action-btn-stack d-flex flex-column gap-2">
+            <button class="btn btn-primary-indigo-solid py-2-5 w-100 fw-bold d-flex align-items-center justify-content-center gap-2"
+                    [disabled]="!selectedSlot || !bookingData.petName"
+                    (click)="onBookAppointment()">
+              <i class="fa-regular fa-calendar-check"></i> Book appointment
+            </button>
+            <button class="btn btn-outline-custom py-2-5 w-100 fw-semibold d-flex align-items-center justify-content-center gap-2">
+              <i class="fa-regular fa-comments"></i> Send message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Not Found State -->
+  <ng-container *ngIf="!vet">
+    <div class="settings-white-workspace-card text-center py-5 mt-4">
+      <div class="mb-3 text-muted" style="font-size: 3rem;"><i class="fa-solid fa-user-doctor"></i></div>
+      <h4 class="text-dark fw-bold mb-2">Profile Not Found</h4>
+      <p class="text-muted small mb-4">The veterinarian profile you are looking for does not exist in our registry.</p>
+      <a routerLink="/dashboard/vets" class="btn btn-primary-indigo-solid px-4 py-2">Return to List</a>
+    </div>
+  </ng-container>
+
+</div>

@@ -1,0 +1,187 @@
+@use 'assets/styles/variables' as global;
+
+.login-inner-container {
+  max-width: 380px;
+}
+
+// Custom Top Paw Identity Branding Icon
+.brand-paw-logo {
+  width: 32px;
+  height: 32px;
+  background-color: #7C3AED; // Bright purple theme brand color
+  color: #FFFFFF;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.brand-text {
+  font-family: global.$font-family-headings !important;
+  font-size: 1.25rem;
+  color: #1E293B;
+  letter-spacing: global.$letter-spacing-tight;
+}
+
+// Heading System
+.welcome-main-title {
+  font-family: global.$font-family-headings !important;
+  font-size: 1.85rem;
+  color: #0F172A !important;
+}
+
+.welcome-subtext {
+  font-family: global.$font-family-body !important;
+  font-size: 0.9rem;
+}
+
+// Input Fields Standard Metrics
+.form-input-label {
+  font-family: global.$font-family-body !important;
+  font-size: 0.85rem;
+}
+
+.inline-vector-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94A3B8;
+  font-size: 1.05rem;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.petsphere-input-field {
+  font-family: global.$font-family-body !important;
+  height: 48px;
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 14px !important; // Smooth wide-rounded layout curves
+  font-size: 0.92rem;
+  color: #1E293B;
+  box-shadow: none !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &::placeholder {
+    color: #94A3B8;
+    opacity: 0.8;
+  }
+
+  &.padding-with-icon {
+    padding-left: 46px !important;
+    padding-right: 16px !important;
+  }
+
+  &.padding-with-toggle {
+    padding-left: 46px !important;
+    padding-right: 48px !important;
+  }
+
+  // Active border lines and dynamic focus shadow glows
+  &:focus {
+    border-color: #7C3AED !important; // Transitions border highlight smoothly onto the violet theme base
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1) !important;
+  }
+}
+
+// Password Right Button Modifier Box
+.password-mask-eye-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #94A3B8;
+  font-size: 1rem;
+  z-index: 5;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease;
+  
+  &:hover {
+    color: #475569;
+  }
+}
+
+// Meta Link Controls
+.forgot-password-anchor, .signup-redirect-link {
+  color: #6366F1 !important; // Soft matching indigo color
+  font-family: global.$font-family-body !important;
+  
+  &:hover {
+    text-decoration: underline !important;
+  }
+}
+
+.custom-checkbox-token {
+  border-color: #CBD5E1;
+  border-radius: 4px !important;
+  cursor: pointer;
+  &:checked {
+    background-color: #6366F1 !important;
+    border-color: #6366F1 !important;
+  }
+}
+
+// Master Deep Royal Violet Primary Trigger CTA
+.btn-petsphere-primary-cta {
+  font-family: global.$font-family-body !important;
+  background-color: #6366F1 !important; // Soft matching visual indigo-violet button plate
+  color: #FFFFFF !important;
+  border: none;
+  height: 48px;
+  border-radius: 14px !important;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2) !important;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #4F46E5 !important;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3) !important;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Divider styling
+.divider-line-container {
+  width: 100%;
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: #F1F5F9;
+  }
+  .divider-text {
+    font-size: 0.76rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+// Google / Apple Authentication Buttons
+.btn-oauth-provider-btn {
+  font-family: global.$font-family-body !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 14px !important;
+  height: 46px;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background-color: #F8FAFC !important;
+    border-color: #CBD5E1 !important;
+  }
+}
+
+.oauth-vector-logo {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}

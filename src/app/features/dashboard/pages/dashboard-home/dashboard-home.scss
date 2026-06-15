@@ -1,0 +1,504 @@
+@use 'assets/styles/variables' as global;
+
+// Layout Animations Container
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// Global Core Section Cards Architecture
+.dashboard-section-card {
+  background-color: #FFFFFF !important;
+  border: 1px solid #F1F5F9;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(241, 245, 249, 0.6);
+
+  .section-card-title {
+    font-family: global.$font-family-headings, sans-serif !important;
+    font-size: 1.05rem;
+    letter-spacing: -0.3px;
+  }
+
+  .section-view-all {
+    font-size: 0.8rem;
+    color: #6366F1 !important;
+    font-weight: 600;
+    transition: color 0.15s ease;
+
+    &:hover { color: #4F46E5 !important; }
+  }
+}
+
+// 🎯 MAIN HERO WIDGET BANNER
+.welcome-hero-banner {
+  background: linear-gradient(135deg, #F6F8FF 0%, #F1FAF5 100%) !important; // Dual premium pastel tone gradient
+  border: 1px solid #E4EBF2;
+  border-radius: 24px;
+  padding: 32px;
+  min-height: 290px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+
+  .hero-title {
+    font-family: global.$font-family-headings, sans-serif !important;
+    font-size: 1.85rem;
+    color: #0F172A;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.88rem;
+    color: #64748B !important;
+  }
+}
+
+// Left Section content safeguarding to keep free space on right
+.banner-left-workspace {
+  flex: 1;
+  max-width: 76%; // 24% clear boundary track left completely free for pets image
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @media (max-width: 1199.98px) {
+    max-width: 100%; // Takes full line footprint if image is hidden
+  }
+}
+
+// 🎛️ FIXED: GRID SYSTEM FOR METRIC CARDS TRACK (Replaces column smash)
+.metrics-inner-flex-layout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); // Generates 4 strictly proportional vertical lanes
+  gap: 16px;
+  margin-top: 24px;
+  width: 100%;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr); // Splitted standard track matrix on tablets
+  }
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr; // Single full stack card order for mobile phones
+  }
+}
+
+// 🎯 SPEC MATCH: Pristine White Flat Metric Cards (Updated from Glassmorphic for accuracy)
+.metric-ui-card {
+  background: #FFFFFF !important; // Crisp layout definition
+  border: 1px solid #EEF2F6 !important; // Ultra precise border boundary line
+  border-radius: 16px !important;
+  padding: 16px !important;
+  min-height: 145px;
+  box-shadow: 0 4px 12px rgba(148, 163, 184, 0.02);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(148, 163, 184, 0.05);
+  }
+
+  .metric-card-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; // Locks details to top and actions directly to bottom line
+    align-items: flex-start;
+  }
+
+  // Pure Soft Tint Sub-Squares instead of floating emojis
+  .metric-icon-sphere {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+
+    &.icon-purple { background-color: #EEF2FF; color: #6366F1; }
+    &.icon-green { background-color: #E8F5E9; color: #22C55E; }
+    &.icon-pink { background-color: #FFF1F2; color: #F43F5E; }
+    &.icon-blue { background-color: #EFF6FF; color: #3B82F6; }
+  }
+
+  .metric-info-data {
+    margin-top: 10px;
+  }
+
+  .metric-title-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #64748B;
+  }
+
+  .metric-counter-number {
+    display: block;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.2;
+    margin-top: 2px;
+  }
+
+  .metric-redirect-anchor {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6366F1 !important;
+    text-decoration: none;
+    margin-top: 6px;
+
+    &:hover { text-decoration: underline !important; }
+  }
+
+  .metric-badge-status-text {
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-top: 6px;
+    display: inline-block;
+  }
+}
+
+// 🎯 FIX: Right Side absolute frame wrapper to contain composite assets smoothly
+.banner-hero-image-wrapper {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24%; // Takes exact proportional allocated space limit
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+
+  @media (max-width: 1199.98px) {
+    display: none !important; // Hides image gracefully on responsive viewports to prevent crashing
+  }
+
+  // Soft abstract paw stencil behind hero image
+  .vector-paw-background-svg {
+    position: absolute;
+    right: 15px;
+    bottom: 30px;
+    width: 180px;
+    height: 180px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="%23E2E8F0"><path d="M224 96c0-17.7-14.3-32-32-32s-32 14.3-32 32s14.3 32 32 32s32-14.3 32-32zm96 0c0-17.7-14.3-32-32-32s-32 14.3-32 32s14.3 32 32 32s32-14.3 32-32z"/></svg>');
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.45;
+    z-index: 1;
+  }
+
+  // Main merged pets single asset styling pinned to bottom right
+  .hero-merged-pets-img {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 210px;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+  }
+}
+
+// 📅 UPCOMING APPOINTMENTS LAYOUTS
+.appointment-item-row {
+  border: 1px solid #F1F5F9;
+  border-radius: 14px;
+  background-color: #FFFFFF;
+  transition: background-color 0.15s ease;
+
+  &:hover { background-color: #F8FAFC; }
+
+  .doctor-avatar {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border: 2px solid #EEF2FF;
+  }
+
+  .doctor-name {
+    font-size: 0.88rem;
+    color: #0F172A;
+  }
+
+  .appointment-type {
+    font-size: 0.75rem;
+  }
+
+  .appointment-timestamp {
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+
+  // Soft design custom badges
+  .status-pill-confirmed, .status-pill-pending {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 6px 12px !important;
+    border-radius: 20px;
+  }
+
+  .status-pill-confirmed {
+    background-color: #DCFCE7 !important;
+    color: #15803D !important;
+  }
+
+  .status-pill-pending {
+    background-color: #FEF3C7 !important;
+    color: #B45309 !important;
+  }
+}
+
+// 🐾 🎯 REFINED SPEC MATCH: PET SUMMARY MATRIX GRID
+.pets-summary-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); // Proportional 4 column layout split
+  gap: 16px;
+  width: 100%;
+  align-items: stretch;
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: repeat(2, 1fr); // 2x2 grid wrapper adjustments on standard tablets
+  }
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr; // Stack format track for fluid scaling on phones
+  }
+}
+
+// Overlapping Profile Cards with Half-Accents Header Bands
+.pet-summary-item-card {
+  background: #FFFFFF !important;
+  border: 1px solid #EEF2F6;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 205px;
+  box-shadow: 0 4px 10px rgba(148, 163, 184, 0.01);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(148, 163, 184, 0.05);
+  }
+
+  // Top colored header highlights
+  .pet-card-header-accent {
+    height: 52px;
+    width: 100%;
+    
+    &.bg-accent-indigo { background: linear-gradient(180deg, #EEF2FF 0%, #E0E7FF 100%); }
+    &.bg-accent-purple { background: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 100%); }
+    &.bg-accent-blue   { background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%); }
+  }
+
+  .pet-card-body-content {
+    padding: 0 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  // Overlapping avatar shift rule
+  .avatar-overlapping-wrapper {
+    margin-top: -30px; // Pulls image upwards neatly inside the header band layout
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .pet-avatar-circle-img {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #FFFFFF; // Thick boundary ring
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+  }
+
+  .pet-core-meta {
+    margin-bottom: 14px;
+    
+    .pet-name-label {
+      font-size: 0.92rem;
+      color: #0F172A;
+      letter-spacing: -0.2px;
+    }
+    
+    .pet-breed-subtext {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #64748B !important;
+      display: block;
+      margin-top: 1px;
+    }
+  }
+
+  // Bottom Fixed Health Status Progress Row Indicators
+  .pet-health-status-footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #F1F5F9;
+    position: relative;
+
+    // Bottom solid colorful indicator tabs
+    &:after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: -14px;
+      right: -14px;
+      height: 3.5px; 
+    }
+
+    &.footer-border-green:after { background-color: #22C55E; }
+    &.footer-border-cyan:after  { background-color: #06B6D4; }
+    &.footer-border-orange:after { background-color: #F97316; }
+
+    .status-num-val {
+      font-size: 0.78rem;
+      color: #334155;
+    }
+
+    .status-lbl-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+  }
+}
+
+// 🎯 SPEC MATCH: High Precision Add New Pet Dashed Action Block
+.btn-add-new-pet-box-dash {
+  background: #FFFFFF !important;
+  border: 1px dashed #CBD5E1 !important; 
+  border-radius: 18px !important;
+  min-height: 205px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 16px;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: #F8FAFC !important;
+    border-color: #6366F1 !important;
+    
+    .plus-icon-sphere {
+      background-color: #6366F1 !important;
+      color: #FFFFFF !important;
+      transform: scale(1.05);
+    }
+    .add-call-label {
+      color: #4F46E5 !important;
+    }
+  }
+
+  .add-slot-inner-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .plus-icon-sphere {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #6366F1;
+    color: #FFFFFF !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+    transition: all 0.2s ease;
+  }
+
+  .add-call-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #6366F1;
+    letter-spacing: -0.1px;
+    transition: color 0.15s ease;
+  }
+}
+
+// 📊 RECENT ACTIVITIES LOG ROWS
+.timeline-log-row {
+  font-size: 0.82rem;
+  
+  .timeline-icon-box {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+
+    &.icon-circle-green { background-color: #E8F5E9; }
+    &.icon-circle-blue { background-color: #E3F2FD; }
+    &.icon-circle-orange { background-color: #FFF3E0; }
+  }
+
+  .timeline-msg-text {
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .timeline-time-meta {
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+}
+
+// 🔔 ALERT NOTIFICATION STREAM LAYOUT
+.notify-channel-item {
+  font-size: 0.82rem;
+
+  .notify-indicator-circle {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+
+    &.alert-bg-red { background-color: #FFEBEE; }
+    &.alert-bg-blue { background-color: #E3F2FD; }
+    &.alert-bg-purple { background-color: #F3E5F5; }
+  }
+
+  .notify-core-text {
+    font-weight: 400;
+  }
+
+  .notify-urgency-badge, .notify-date-meta {
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+}
+
+// Cross-Row Height Alignment Helper Utility rule
+@media (min-width: 1200px) {
+  .match-height-row {
+    display: flex;
+    align-items: stretch;
+    & > div > div { height: 100%; }
+  }
+}
