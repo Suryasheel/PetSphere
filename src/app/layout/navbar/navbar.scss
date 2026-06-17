@@ -18,19 +18,33 @@
   }
 }
 
-.nav-link.active {
-  color: global.$brand-primary !important;
-  font-weight: global.$font-weight-semibold;
+.nav-link {
+  padding: 0.5rem 0;
   
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background-color: global.$brand-primary;
-    border-radius: 10px;
+  &.active {
+    color: global.$brand-primary !important;
+    font-weight: global.$font-weight-semibold;
+    position: relative;
+    
+    // Bottom underline marker visible ONLY on desktop viewport configurations
+    @media (min-width: 992px) {
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -22px; // Perfect align with border bottom line
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: global.$brand-primary;
+        border-radius: 10px;
+      }
+    }
+    
+    @media (max-width: 991.98px) {
+      color: global.$brand-primary !important;
+      padding-left: 8px !important;
+      border-left: 3px solid global.$brand-primary;
+    }
   }
 }
 
@@ -39,34 +53,32 @@
   border-color: global.$brand-primary !important;
   color: #ffffff !important;
   font-weight: global.$font-weight-semibold;
-  border-radius: 8px;
+  border-radius: 12px !important;
   font-size: 0.88rem;
-}
-.btn-white-pill{
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-    border: 1px solid #E2E8F0 !important;
-    border-radius: 12px !important;
-    font-size: 0.9rem;
-    transition: background-color 0.2s ease;
-}
-
-.btn-login-custom {
-  background-color: transparent !important;
-  border: 1px solid transparent !important;
-  color: global.$text-dark-heading !important;
-  font-weight: global.$font-weight-semibold;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  transition: all 0.2s;
+  padding: 10px 24px !important;
+  transition: opacity 0.2s ease;
 
   &:hover {
-    background-color: #F8FAFC !important;
-    border-color: #E2E8F0 !important;
+    opacity: 0.95;
   }
 }
 
+.btn-white-pill {
+  font-family: global.$font-family-body !important;
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 12px !important;
+  font-size: 0.88rem;
+  padding: 10px 24px !important;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #F8FAFC !important;
+  }
+}
+
+// Fixed premium custom sticky navbar shadow line
 .premium-navbar-shadow {
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02) !important;
 }

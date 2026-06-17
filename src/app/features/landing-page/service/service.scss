@@ -1,7 +1,7 @@
 @use 'assets/styles/variables' as global;
 
 .services-section {
-  background-color: #FAFCFF; // Micro-gradient subtle section backdrop
+  background-color: #FAFCFF; 
 }
 
 .sub-title-token {
@@ -16,32 +16,57 @@
   letter-spacing: global.$letter-spacing-tight;
 }
 
-// PREMIUM CARDS CORE DESIGN CONFIGURATION
 .service-premium-card {
   background: #FFFFFF !important;
-  border-radius: 24px !important; // Smooth card curve radius matching design
+  border-radius: 24px !important; 
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.015) !important;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
   border: 1px solid #E5E7EB !important;
   cursor: pointer;
   text-align: left;
+  padding-bottom: 5rem !important; // Creates a safe zone for absolute images
 
-  // Hover micro-animations
   &:hover {
     transform: translateY(-8px);
     box-shadow: 0 20px 40px rgba(79, 70, 229, 0.06) !important;
+    border-color: rgba(79, 70, 229, 0.15) !important;
 
     .arrow-transition {
       transform: translateX(4px);
     }
-    
-    .card-bottom-animal-img {
-      transform: scale(1.05) translateY(-2px); // Subtle pop animation on hover
-    }
   }
 }
 
-// Figma Specific Pastel Colors Mapping for Icons
+.arrow-transition {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.card-bottom-animal-img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  max-height: 85px;
+  width: auto;
+  opacity: 0.85;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+
+  @media (max-width: 575.98px) {
+    max-height: 70px; // Scaled down on tiny screens so layout stays crisp
+  }
+}
+
+.img-dog-shift {
+  right: -10px;
+  bottom: -5px;
+}
+
+.img-cat-shift {
+  right: -5px;
+  bottom: -5px;
+}
+
 .icon-circle-wrapper {
   width: 54px;
   height: 54px;
@@ -69,32 +94,5 @@
 .service-action-link {
   font-size: 0.88rem;
   color: global.$brand-primary !important;
-  
-  .arrow-transition {
-    display: inline-block;
-    transition: transform 0.2s ease;
-  }
-}
-
-// PRECISE IMAGE POSITIONING TRICK (Corner alignment)
-.card-bottom-animal-img {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  max-height: 70px; // Standard height configuration inside card
-  width: auto;
-  object-fit: contain;
-  pointer-events: none;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-// Subtle shift alignment vectors depending upon animal frame type
-.img-dog-shift {
-  right: 4px;
-  bottom: -2px;
-}
-
-.img-cat-shift {
-  right: 8px;
-  bottom: 0;
+  z-index: 2; // Ensures links remain easily clickable over images
 }

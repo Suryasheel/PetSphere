@@ -3,25 +3,35 @@
 .hero-section {
   min-height: 82vh;
   
-  // Desktop Configuration: Image and Gradient Sync
+  // Desktop Configuration
   background-image: url('/assets/images/hero-banner.png');
   background-repeat: no-repeat;
   background-position: right center;
-  background-size: 90% auto;
+  background-size: 50% auto; // Adjusted from 90% so it doesn't wash under text
 
-  // Responsive Breakpoint
+  @media (max-width: 1199.98px) {
+    background-size: 45% auto;
+  }
+
+  // Tablet & Mobile Breakpoint Switch
   @media (max-width: 991.98px) {
+    min-height: auto;
     background-image: url('/assets/images/hero-banner.png');
     background-position: bottom center;
-    background-size: 90% auto;
-    padding-bottom: 320px !important; // Mobile screen text space buffer
+    background-size: 80% auto;
+    padding-top: 3rem !important;
+    padding-bottom: 340px !important; // Mobile screen asset buffer
+  }
+
+  @media (max-width: 575.98px) {
+    background-size: 95% auto;
+    padding-bottom: 280px !important;
   }
 }
 
-// Typography Tokens Integration
 .hero-main-heading {
-  font-size: clamp(2.3rem, 4vw, 3.5rem);
-  font-weight: global.$font-weight-bold; // Sync with global token
+  font-size: clamp(2.1rem, 4.5vw, 3.5rem); // Refined min-clamp for mobile layout safeties
+  font-weight: global.$font-weight-bold;
   line-height: 1.25;
   letter-spacing: global.$letter-spacing-tight;
   color: global.$text-dark-heading;
@@ -42,52 +52,46 @@
 }
 
 // ==========================================================================
-// BRAND NEW SEARCH CONTROLLER WIDGET STYLES (Figma Matched)
+// SEARCH CONTROLLER WIDGET STYLES (Optimized)
 // ==========================================================================
 .search-controller-card {
-  max-width: 680px; 
+  max-width: 760px; 
   width: 100%;
-  border-radius: 24px !important; // Smooth outer rounded boundaries
+  border-radius: 24px !important;
   border-color: #E2E8F0 !important;
 }
 
-// Inner select blocks (Isolated card design layout)
 .search-input-field {
-  background-color: #F8FAFC !important; // Clean crisp light background fill
+  background-color: #F8FAFC !important;
   border: 1px solid #E2E8F0 !important;
-  border-radius: 14px !important;       // Balanced inner element curve 
+  border-radius: 14px !important;       
   transition: border-color 0.2s ease-in-out;
 
   &:focus-within {
     border-color: global.$brand-primary !important;
-    background-color: #FFFFFF !important; // Focus par white switch layout
+    background-color: #FFFFFF !important;
   }
 }
 
-// Internal upper indicator labels
 .search-label-text {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.4px;
   color: global.$brand-primary;
   font-weight: global.$font-weight-semibold;
   text-transform: uppercase;
 }
 
-// Native HTML select configurations override
 .search-core-dropdown {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: global.$font-weight-heavy;
   color: global.$text-dark-heading;
   cursor: pointer;
-  
-  // Custom dropdown triangle arrow injection matching design tokens
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%234F46E5' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
   background-size: 10px 10px !important;
   background-position: right 2px center !important;
   padding-right: 18px !important;
 }
 
-// Circular search background badge button trigger
 .search-action-round-btn {
   width: 48px;
   height: 48px;
@@ -102,7 +106,21 @@
   }
 }
 
-// Dashed segment delimiter line matching Figma
+// Fixed alignment wrapper for button on mobile views
+@media (max-width: 767.98px) {
+  .msg-submit-col {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .search-action-round-btn {
+    width: 100% !important; // Stretches cleanly on mobile for a better hit target
+    border-radius: 12px !important; // Transforms nicely from a circle to a modern flat block button
+    height: 44px;
+  }
+}
+
 .figma-dashed-divider {
   border-top: 1px dashed #E2E8F0 !important;
 }
@@ -110,17 +128,14 @@
 .popular-heading-label {
   font-size: 0.82rem;
   color: global.$text-dark-heading;
-  letter-spacing: -0.1px;
 }
 
-// Lower tags pill style sheets
 .figma-pill-tag {
   background-color: #F1F5F9 !important;
   color: global.$text-muted-slate !important;
-  border-radius: 20px !important; // Sharp pill style radius
-  font-size: 0.78rem !important;
+  border-radius: 20px !important; 
+  font-size: 0.75rem !important;
   font-weight: global.$font-weight-medium;
-  cursor: pointer;
   transition: all 0.2s ease;
 
   &:hover {
@@ -128,38 +143,20 @@
     color: global.$brand-primary !important;
   }
 }
-// ==========================================================================
 
-// Tags & Badges Active States (For any external tags if used)
-.popular-tags-box {
-  font-size: 0.8rem;
-}
-
-.tag-badge {
-  cursor: pointer;
-  transition: all 0.2s;
-  
-  &:hover {
-    background-color: global.$brand-primary-light !important;
-    color: global.$brand-primary !important;
-  }
-}
-
-// System Numbers Stats Footer Strip
+// Counter Footer Optimization
 .counter-icon-wrap {
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0; // Prevents icon deformation on layout wrapping crunch
 }
 
 .counter-number {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: global.$text-dark-heading;
 }
 
 .counter-label {
-  font-size: 0.82rem;
-}
-
-.text-heading {
-  color: global.$text-dark-heading !important;
+  font-size: 0.78rem;
+  display: block;
 }

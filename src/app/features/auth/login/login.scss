@@ -1,146 +1,120 @@
 @use 'assets/styles/variables' as global;
 
 .login-inner-container {
+  width: 100%;
   max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-// Custom Top Paw Identity Branding Icon
-.brand-paw-logo {
-  width: 32px;
-  height: 32px;
-  background-color: #7C3AED; // Bright purple theme brand color
-  color: #FFFFFF;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.95rem;
-}
-
-.brand-text {
-  font-family: global.$font-family-headings !important;
-  font-size: 1.25rem;
-  color: #1E293B;
-  letter-spacing: global.$letter-spacing-tight;
-}
-
-// Heading System
+// Text Headings Typography Variables
 .welcome-main-title {
   font-family: global.$font-family-headings !important;
-  font-size: 1.85rem;
+  font-size: clamp(1.5rem, 3vw, 1.85rem); // Responsive title scale scaling safely
   color: #0F172A !important;
 }
 
 .welcome-subtext {
   font-family: global.$font-family-body !important;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
-// Input Fields Standard Metrics
 .form-input-label {
   font-family: global.$font-family-body !important;
   font-size: 0.85rem;
 }
 
-.inline-vector-icon {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #94A3B8;
-  font-size: 1.05rem;
-  z-index: 5;
-  pointer-events: none;
-}
-
+// Input standard form-control modifications
 .petsphere-input-field {
   font-family: global.$font-family-body !important;
-  height: 48px;
-  background-color: #FFFFFF !important;
+  height: 46px;
+  border-radius: 12px !important;
   border: 1px solid #E2E8F0 !important;
-  border-radius: 14px !important; // Smooth wide-rounded layout curves
-  font-size: 0.92rem;
-  color: #1E293B;
-  box-shadow: none !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 0.9rem;
+  color: #0F172A;
+  background-color: #F8FAFC !important;
+  transition: all 0.2s ease-in-out;
 
   &::placeholder {
     color: #94A3B8;
-    opacity: 0.8;
+    opacity: 1;
   }
 
-  &.padding-with-icon {
-    padding-left: 46px !important;
-    padding-right: 16px !important;
-  }
-
-  &.padding-with-toggle {
-    padding-left: 46px !important;
-    padding-right: 48px !important;
-  }
-
-  // Active border lines and dynamic focus shadow glows
   &:focus {
-    border-color: #7C3AED !important; // Transitions border highlight smoothly onto the violet theme base
-    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1) !important;
+    background-color: #FFFFFF !important;
+    border-color: #6366F1 !important; // Indigo boundary focus accent colors
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.08) !important;
   }
 }
 
-// Password Right Button Modifier Box
-.password-mask-eye-btn {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  color: #94A3B8;
-  font-size: 1rem;
-  z-index: 5;
-  cursor: pointer;
-  padding: 0;
-  transition: color 0.15s ease;
-  
-  &:hover {
-    color: #475569;
+// Vector asset icon wrappers inside input bars
+.input-with-vector {
+  .inline-vector-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    z-index: 4;
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+
+  .padding-with-icon {
+    padding-left: 40px !important;
   }
 }
 
-// Meta Link Controls
-.forgot-password-anchor, .signup-redirect-link {
-  color: #6366F1 !important; // Soft matching indigo color
-  font-family: global.$font-family-body !important;
+// Checkbox elements alignment
+.custom-checkbox-wrap {
+  .form-check-input {
+    border-radius: 4px;
+    border: 1px solid #CBD5E1;
+    cursor: pointer;
+
+    &:checked {
+      background-color: #6366F1 !important;
+      border-color: #6366F1 !important;
+    }
+  }
+}
+
+// Anchor hyper-text styling metrics
+.forgot-password-anchor {
+  color: #6366F1 !important;
+  font-size: 0.82rem;
+  font-weight: 500;
   
   &:hover {
+    color: #4F46E5 !important;
     text-decoration: underline !important;
   }
 }
 
-.custom-checkbox-token {
-  border-color: #CBD5E1;
-  border-radius: 4px !important;
-  cursor: pointer;
-  &:checked {
-    background-color: #6366F1 !important;
-    border-color: #6366F1 !important;
+.signup-accent-link {
+  color: #6366F1 !important;
+  
+  &:hover {
+    color: #4F46E5 !important;
+    text-decoration: underline !important;
   }
 }
 
-// Master Deep Royal Violet Primary Trigger CTA
+// Core Primary Submission Action Trigger Button
 .btn-petsphere-primary-cta {
   font-family: global.$font-family-body !important;
-  background-color: #6366F1 !important; // Soft matching visual indigo-violet button plate
+  background-color: #6366F1 !important; 
   color: #FFFFFF !important;
   border: none;
   height: 48px;
-  border-radius: 14px !important;
-  font-size: 0.95rem;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2) !important;
-  transition: all 0.2s ease;
+  border-radius: 12px !important;
+  font-size: 0.92rem;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
     background-color: #4F46E5 !important;
-    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3) !important;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.25) !important;
     transform: translateY(-1px);
   }
 
@@ -149,30 +123,35 @@
   }
 }
 
-// Divider styling
+// Divide visual divider segments blocks
 .divider-line-container {
   width: 100%;
+  
   .divider-line {
     flex: 1;
     height: 1px;
-    background-color: #F1F5F9;
-  }
-  .divider-text {
-    font-size: 0.76rem;
-    font-weight: 500;
-    white-space: nowrap;
+    background-color: #E2E8F0;
   }
 }
 
-// Google / Apple Authentication Buttons
+// Social Login buttons systems grids
 .btn-oauth-provider-btn {
-  font-family: global.$font-family-body !important;
   background-color: #FFFFFF !important;
   border: 1px solid #E2E8F0 !important;
-  border-radius: 14px !important;
-  height: 46px;
-  font-size: 0.9rem;
-  transition: all 0.15s ease;
+  border-radius: 12px !important;
+  transition: all 0.15s ease-in-out;
+  height: 44px;
+
+  .oauth-vector-logo {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+
+  .text-button-label {
+    font-size: 0.88rem;
+    color: #334155;
+  }
 
   &:hover {
     background-color: #F8FAFC !important;
@@ -180,8 +159,6 @@
   }
 }
 
-.oauth-vector-logo {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
+.cursor-pointer {
+  cursor: pointer;
 }

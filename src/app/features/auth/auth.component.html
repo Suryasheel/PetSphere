@@ -1,4 +1,4 @@
-<div class="auth-master-viewport d-flex min-vh-100 justify-content-center align-items-center">
+<div class="auth-master-viewport d-flex min-vh-100 justify-content-center align-items-center py-3 py-md-4">
   <div class="auth-window-card shadow-lg d-flex overflow-hidden bg-white">
     
     <div class="auth-form-column d-flex flex-column justify-content-center p-4 p-md-5">
@@ -16,15 +16,19 @@
       </div>
 
       <div class="auth-proof-stats-card p-4 d-flex flex-column gap-3 position-relative z-2" *ngIf="!isForgotPage">
+        <div class="d-flex align-items-center gap-3">
+          <div class="stat-icon-badge color-purple">✨</div>
+          <div>
+            <h6 class="mb-0 fw-bold text-dark">Join 10,000+ Pet Parents</h6>
+            <small class="text-muted">Real-time health tracking & verified vet appointments.</small>
+          </div>
         </div>
+      </div>
 
       <div class="forgot-shield-floating-badge text-center py-3 px-4 position-relative z-2 alignment-adjusted mx-auto" *ngIf="isForgotPage">
-        <div class="shield-badge-icon mb-1">
-          <i class="fa-solid fa-shield-cat"></i>
-        </div>
-        <p class="mb-0 text-muted small-shield-text">
-          Your account security is <br><strong>our priority.</strong>
-        </p>
+        <span class="fs-4 d-block mb-1">🛡️</span>
+        <h6 class="mb-0 fw-bold text-dark">Secure Recovery</h6>
+        <small class="text-muted">Your privacy and data protection are our priorities.</small>
       </div>
 
     </div>

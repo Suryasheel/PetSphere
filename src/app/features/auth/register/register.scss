@@ -1,0 +1,163 @@
+@use 'assets/styles/variables' as global;
+
+.register-inner-container {
+  width: 100%;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Text Headings Typography Variables
+.welcome-main-title {
+  font-family: global.$font-family-headings !important;
+  font-size: clamp(1.5rem, 3vw, 1.85rem); // Secure responsive text mapping
+  color: #0F172A !important;
+}
+
+.welcome-subtext {
+  font-family: global.$font-family-body !important;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.form-input-label {
+  font-family: global.$font-family-body !important;
+  font-size: 0.85rem;
+}
+
+// Input standard form-control modifications
+.petsphere-input-field {
+  font-family: global.$font-family-body !important;
+  height: 46px;
+  border-radius: 12px !important;
+  border: 1px solid #E2E8F0 !important;
+  font-size: 0.9rem;
+  color: #0F172A;
+  background-color: #F8FAFC !important;
+  transition: all 0.2s ease-in-out;
+
+  &::placeholder {
+    color: #94A3B8;
+    opacity: 1;
+  }
+
+  &:focus {
+    background-color: #FFFFFF !important;
+    border-color: #6366F1 !important; // Indigo boundary focus color token
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.08) !important;
+  }
+}
+
+// Vector asset icon wrappers inside input bars
+.input-with-vector {
+  .inline-vector-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    z-index: 4;
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+
+  // Padding variations based on inputs controls requirements
+  .padding-with-icon {
+    padding-left: 40px !important;
+  }
+
+  .padding-with-toggle-icon {
+    padding-left: 40px !important;
+    padding-right: 44px !important;
+  }
+}
+
+// Floating Absolute Password Mask Eye action clicker
+.password-mask-eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #94A3B8;
+  z-index: 5;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #6366F1;
+  }
+
+  .eye-unicode-icon {
+    font-size: 1rem;
+    line-height: 1;
+  }
+}
+
+// Checkbox elements alignment 
+.custom-checkbox-wrap {
+  .form-check-input {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid #CBD5E1;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    &:checked {
+      background-color: #6366F1 !important;
+      border-color: #6366F1 !important;
+    }
+  }
+}
+
+// Hyperlink anchor color definitions
+.terms-policy-accent-link {
+  color: #6366F1 !important;
+  
+  &:hover {
+    color: #4F46E5 !important;
+    text-decoration: underline !important;
+  }
+}
+
+.login-accent-link {
+  color: #6366F1 !important;
+  
+  &:hover {
+    color: #4F46E5 !important;
+    text-decoration: underline !important;
+  }
+}
+
+// Core Primary Submission Action Trigger Button
+.btn-petsphere-primary-cta {
+  font-family: global.$font-family-body !important;
+  background-color: #6366F1 !important; 
+  color: #FFFFFF !important;
+  border: none;
+  height: 48px;
+  border-radius: 12px !important;
+  font-size: 0.92rem;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    background-color: #4F46E5 !important;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.25) !important;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}

@@ -1,18 +1,16 @@
 @use 'assets/styles/variables' as global;
 
 .testimonials-section {
-  background-color: #FAFBFF; // Light crisp background setup
+  background-color: #FAFBFF; 
 }
 
 .testimonials-main-title {
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-size: clamp(1.5rem, 3vw, 2.6rem); // Refined scale constraints 
   font-weight: global.$font-weight-bold;
   color: global.$text-dark-heading;
   letter-spacing: global.$letter-spacing-tight;
-  line-height: normal;
 }
 
-// Card Wrapper Mechanics
 .testimonial-premium-card {
   background: #FFFFFF !important;
   border-radius: 20px !important;
@@ -25,17 +23,17 @@
   }
 }
 
-// Quote Icon Accents
 .quote-mark-icon {
   font-family: global.$font-family-headings !important;
   font-size: 4rem;
-  color: #475569;
+  color: #F1F5F9; // Softened background contrast color tone
   position: absolute;
   top: -5px;
   left: 20px;
   line-height: 1;
   font-weight: bold;
   user-select: none;
+  z-index: 1;
 }
 
 .testimonial-feedback-text {
@@ -44,10 +42,9 @@
   line-height: 1.6;
   color: #475569 !important;
   position: relative;
-  // z-1: 2;
+  z-index: 2; // Keeps copy text layered neatly above the quote icons
 }
 
-// User Metadata Information Text blocks
 .user-name-title {
   font-family: global.$font-family-headings !important;
   font-size: 1rem;
@@ -66,7 +63,6 @@
   letter-spacing: 1px;
 }
 
-// Avatar Circle
 .user-avatar-frame {
   width: 56px;
   height: 56px;
@@ -83,39 +79,32 @@
   object-fit: cover;
 }
 
-// Carousel Floating Controls
+// Slider Buttons
 .slider-arrow-btn {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
   background-color: #FFFFFF;
   border: 1px solid #E2E8F0;
-  color: #64748B;
-  display: flex;
+  border-radius: 50%;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-  transition: all 0.2s ease;
   z-index: 10;
+  transition: all 0.2s ease;
 
   span {
+    font-size: 1.5rem;
     line-height: 1;
-    margin-top: -4px;
+    color: #64748B;
   }
 
   &:hover {
     background-color: global.$brand-primary;
-    color: #FFFFFF;
     border-color: global.$brand-primary;
-  }
-
-  &.prev-btn {
-    left: -22px;
-  }
-
-  &.next-btn {
-    right: -22px;
+    span { color: #FFFFFF; }
   }
 }
+
+.prev-btn { left: -22px !important; }
+.next-btn { right: -22px !important; }
